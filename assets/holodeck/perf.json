@@ -1,101 +1,35 @@
 {
- "updated": "2026-12-28T06:41:06.458Z",
- "fps": 120,
- "frames": 17783,
- "since": "2026-12-28T06:38:36.308Z",
+ "updated": "2026-12-28T06:41:45.898Z",
+ "fps": 0,
+ "frames": 1,
+ "since": "2026-12-28T06:41:45.841Z",
  "prof": {
-  "frames": 3600,
-  "update_ms": 0.87,
+  "frames": 0,
+  "update_ms": 0,
   "flare_ms": 0,
-  "draw_cpu_ms": 0.02,
-  "draw_gpu_ms": 0.6,
-  "calls": 1,
-  "tris": 12,
-  "programs": 15,
-  "textures": 32,
-  "geometries": 34,
+  "draw_cpu_ms": 0,
+  "draw_gpu_ms": null,
+  "calls": 0,
+  "tris": 0,
+  "programs": 2,
+  "textures": 1,
+  "geometries": 5,
   "canvas": [
-   4065,
-   2153
+   2039,
+   1080
   ],
-  "pixelRatio": 1.9937947816141361,
+  "pixelRatio": 1,
   "xr": false,
   "bloom": true,
   "view": "director",
   "engine": 301,
-  "parts_ms": {
-   "you_walk_sit": 0.03,
-   "script": 0,
-   "feet": 0,
-   "hands": 0,
-   "director": 0.01,
-   "avatar": 0.64,
-   "assistant": 0.06,
-   "room": 0,
-   "steps": 0,
-   "before_sounds": 0,
-   "sounds": 0.02,
-   "sun": 0,
-   "physics": 0.08,
-   "probe_loading_diag": 0,
-   "mirror_bodies": 0.01,
-   "comms_menu": 0.01,
-   "director_portals_misc": 0.01
-  },
-  "renders": {
-   "other:PerspectiveCamera": {
-    "per_frame": 0.01,
-    "ms_each": 0.12,
-    "calls_each": 4,
-    "from": {
-     "at Tl.update (three.js:5:6688) < at updateMirrorBodies (runtime.js?v=20261217-voice1:853:18)), <anonymous>:4331:17) < at loop (runtime.js?v=20261217-voice1:853:18)), <anonymous>:10150:37) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
-    }
-   },
-   "other:OrthographicCamera": {
-    "per_frame": 0.03,
-    "ms_each": 0.01,
-    "calls_each": 1,
-    "from": {
-     "at lo._textureToCubeUV (three.js:3571:28157) < at lo._fromTexture (three.js:3571:26311) < at lo.fromCubemap (three.js:3571:25075) < at updateMirrorBodies (runtime.js?v=20261217-voice1:853:18)), <anonymous>:4332:36) < at loop (runtime.js?v=20261217-voice1:853:18)), <anonymous>:10150:37)": 1
-    }
-   }
-  },
+  "parts_ms": {},
+  "renders": {},
   "heavy": [],
   "lights": [
    "HemisphereLight",
    "DirectionalLight+shadow"
   ]
  },
- "stalls": [
-  {
-   "t": "2026-12-28T06:38:36.838Z",
-   "ms": 296,
-   "xr": false,
-   "before": [
-    "body reflections 282ms",
-    "compiled 10 new shaders 99ms"
-   ]
-  },
-  {
-   "t": "2026-12-28T06:38:37.740Z",
-   "ms": 643,
-   "xr": false,
-   "before": [
-    "body reflections 282ms",
-    "compiled 10 new shaders 99ms"
-   ]
-  },
-  {
-   "t": "2026-12-28T06:38:37.847Z",
-   "ms": 107,
-   "xr": false,
-   "before": []
-  },
-  {
-   "t": "2026-12-28T06:38:54.258Z",
-   "ms": 228,
-   "xr": false,
-   "before": []
-  }
- ]
+ "stalls": []
 }
