@@ -1,6 +1,6 @@
 {
  "avatars/eidos.glb": {
-  "at": "2026-12-28T08:04:01.377Z",
+  "at": "2026-12-28T08:05:32.248Z",
   "fbx": false,
   "what": "loaded",
   "meshes": [
@@ -111,103 +111,6 @@
     "map": false,
     "mapImg": false,
     "color": "686868"
-   }
-  ]
- },
- "avatars/becca.glb": {
-  "at": "2026-12-28T08:04:16.679Z",
-  "fbx": false,
-  "what": "loaded",
-  "meshes": [
-   {
-    "name": "x_Object_907",
-    "verts": 23671,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_909",
-    "verts": 274,
-    "uv": true,
-    "mat": "MeshPhysicalMaterial",
-    "map": false,
-    "mapImg": false,
-    "color": "000000"
-   },
-   {
-    "name": "x_Object_911",
-    "verts": 74,
-    "uv": true,
-    "mat": "MeshPhysicalMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_913",
-    "verts": 18863,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_915",
-    "verts": 730,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_917",
-    "verts": 730,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_919",
-    "verts": 4122,
-    "uv": true,
-    "mat": "MeshPhysicalMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_921",
-    "verts": 4673,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_923",
-    "verts": 5347,
-    "uv": true,
-    "mat": "MeshStandardMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
-   },
-   {
-    "name": "x_Object_925",
-    "verts": 2559,
-    "uv": true,
-    "mat": "MeshPhysicalMaterial",
-    "map": true,
-    "mapImg": true,
-    "color": "ffffff"
    }
   ]
  }
