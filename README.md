@@ -174,12 +174,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [Holodeck](blueprints/holodeck.json) · 2 blocks · version 21
+- [Holodeck](blueprints/holodeck.json) · 2 blocks · version 22
 
 ### Workspace blocks it uses
 
 - [Holodeck world host](blocks/ws-holodeck-world-host) · version 2
-- [Holodeck VR world](blocks/ws-holodeck-vr-world) · version 22
+- [Holodeck VR world](blocks/ws-holodeck-vr-world) · version 23
 
 ### Assets
 

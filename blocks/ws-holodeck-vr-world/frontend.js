@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 22 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 23 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -8938,13 +8938,40 @@ function render(ctx) {
     try { d.tests = lightTests(wallMaterial()); } catch (e) { d.tests = { err: String(e && e.message || e) }; }
     roomEvent(d);
   }
+  // the others' movements, smooth: each update they send is kept with when it came, and they are drawn a little in the
+  // past (about one and a half of their intervals), moving steadily from one update to the next, as video is played from
+  // a buffer; a jump (a portal, a new spawn) is taken at once
+  function netSample(a, t) {
+    a.buf = a.buf || [];
+    var last = a.buf[a.buf.length - 1];
+    if (last && last.p.distanceTo(a.tp) > 4) { a.buf = []; last = null; a.p = null; }
+    if (last && t - last.t < 30) { last.p.copy(a.tp); last.q.copy(a.tq); return; }
+    a.buf.push({ t: t, p: a.tp.clone(), q: a.tq.clone() }); if (a.buf.length > 10) a.buf.shift();
+    if (last) { var iv = Math.min(3000, t - last.t); a.iv = a.iv ? a.iv * 0.8 + iv * 0.2 : iv; }
+  }
+  function netPose(a, now) {
+    var b = a.buf; if (!b || b.length < 2) return null;
+    var rt = now - Math.max(120, Math.min(1500, (a.iv || 500) * 1.4));
+    if (rt <= b[0].t) return b[0];
+    for (var i = b.length - 1; i > 0; i--) {
+      if (rt >= b[i - 1].t) {
+        if (rt > b[i].t) return b[i];   // (past the newest: where it last was)
+        var s0 = b[i - 1], s1 = b[i], f = (rt - s0.t) / Math.max(1, s1.t - s0.t);
+        return { p: s0.p.clone().lerp(s1.p, f), q: s0.q.clone().slerp(s1.q, f) };
+      }
+    }
+    return b[b.length - 1];
+  }
   function updateRoom(dt) {
     var now = performance.now();
     // the others move smoothly between their updates
     var k = 1 - Math.exp(-dt * 12);
     Object.keys(room.peers).forEach(function (id) {
       var a = room.peers[id]; if (!a.tp) return;
-      if (!a.p) { a.p = a.tp.clone(); a.q.copy(a.tq); } else { a.p.lerp(a.tp, k); a.q.slerp(a.tq, k); }
+      var ip = netPose(a, now), k2 = 1 - Math.exp(-dt * 25);
+      if (!a.p) { a.p = (ip ? ip.p : a.tp).clone(); a.q.copy(ip ? ip.q : a.tq); }
+      else if (ip) { a.p.lerp(ip.p, k2); a.q.slerp(ip.q, k2); }   // (steady, between their updates)
+      else { a.p.lerp(a.tp, k); a.q.slerp(a.tq, k); }
       a.label.position.set(a.p.x, a.p.y + 0.3, a.p.z); voiceFrame(a);
       var hd = [null, null];
       [0, 1].forEach(function (i) {
@@ -9451,7 +9478,7 @@ function render(ctx) {
         if (!p.asst) { a.joinPending = (p.name || 'A guest') + (p.owner ? ' (the host) is here' : ' joined'); sendEvent({ type: 'guest-joined', name: p.name, host: !!p.owner }); }   // (the chime and the note: once their body is drawn, see updateRoom; not for a visitor's assistant)
       }
       a.seen = now; a.pname = p.name || 'a guest'; a.powner = !!p.owner;
-      if (Array.isArray(st.h) && st.h.length >= 7) { a.tp = v3(st.h, 0); a.tq.copy(q4(st.h, 3)); }
+      if (Array.isArray(st.h) && st.h.length >= 7) { a.tp = v3(st.h, 0); a.tq.copy(q4(st.h, 3)); netSample(a, now); }
       var tfN = st.fade != null ? Math.max(0, Math.min(1, +st.fade)) : 1;
       if (a.tfade != null && tfN < a.tfade - 0.01 && tfN < 0.97) a.leaving = true;          // (going: into a portal, out of the world)
       else if (tfN >= 0.99 || (a.tfade != null && tfN > a.tfade + 0.01)) a.leaving = false;   // (coming)
