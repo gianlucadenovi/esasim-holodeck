@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T06:57:55.622Z",
+ "updated": "2026-12-28T07:16:51.700Z",
  "clips": {
-  "fall": {
-   "file": "animations/Falling Idle.fbx",
-   "seconds": 0.7,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
+  "kick": {
+   "file": "animations/Kicking.fbx",
+   "seconds": 2.167,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.995,
    "facing": [
     0,
     0,
@@ -18,13 +18,13 @@
     0
    ],
    "takeoff": 0,
-   "impact": 0.3,
-   "lead": 0.143,
-   "lift": 0.37
+   "impact": 2.035,
+   "lead": 0.591,
+   "lift": 0.018
   },
-  "down": {
-   "file": "animations/Descending Stairs.fbx",
-   "seconds": 0.933,
+  "jump": {
+   "file": "animations/Jump.fbx",
+   "seconds": 2.6,
    "tracks": 53,
    "bones": 65,
    "height": 105.631,
@@ -38,17 +38,17 @@
     0,
     0
    ],
-   "takeoff": 0,
-   "impact": 0.032,
-   "lead": 0.207,
-   "lift": 0.003
+   "takeoff": 0.7,
+   "impact": 1.333,
+   "lead": 0.551,
+   "lift": 0.943
   },
-  "strafeR": {
-   "file": "animations/Right Strafe Walk.fbx",
-   "seconds": 0.933,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
+  "clap": {
+   "file": "animations/Clapping.fbx",
+   "seconds": 1.167,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.995,
    "facing": [
     0,
     0,
@@ -60,30 +60,9 @@
     0
    ],
    "takeoff": 0,
-   "impact": 0.74,
-   "lead": 0.276,
-   "lift": 0.03
-  },
-  "land": {
-   "file": "animations/Falling To Landing.fbx",
-   "seconds": 1.067,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0.226,
-   "lead": 0.667,
-   "lift": 1.063
+   "impact": 0,
+   "lead": 0,
+   "lift": 0
   },
   "crouch": {
    "file": "animations/Crouch Idle.fbx",
@@ -106,9 +85,9 @@
    "lead": 0.5,
    "lift": 0.001
   },
-  "punch": {
-   "file": "animations/Cross Punch.fbx",
-   "seconds": 2,
+  "turnR": {
+   "file": "animations/Right Turn.fbx",
+   "seconds": 0.933,
    "tracks": 47,
    "bones": 57,
    "height": 105.995,
@@ -123,72 +102,9 @@
     0
    ],
    "takeoff": 0,
-   "impact": 1.833,
-   "lead": 0.467,
-   "lift": 0.003
-  },
-  "sitIdle": {
-   "file": "animations/Sitting Idle.fbx",
-   "seconds": 4.3,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 2.084,
-   "lead": 0.346,
-   "lift": 0
-  },
-  "walk@male": {
-   "file": "animations/WalkingM.fbx",
-   "seconds": 1.033,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0.767,
-   "lead": 0.258,
-   "lift": 0.007
-  },
-  "talk-talking2": {
-   "file": "animations/Talking2.fbx",
-   "seconds": 3.767,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 2.433,
-   "lead": 0.637,
-   "lift": 0
+   "impact": 0.386,
+   "lead": 0.828,
+   "lift": 0.006
   },
   "standUp": {
    "file": "animations/Sit To Stand.fbx",
@@ -211,9 +127,9 @@
    "lead": 0.897,
    "lift": 0.007
   },
-  "idle": {
-   "file": "animations/Breathing Idle.fbx",
-   "seconds": 9.933,
+  "land": {
+   "file": "animations/Falling To Landing.fbx",
+   "seconds": 1.067,
    "tracks": 53,
    "bones": 65,
    "height": 105.631,
@@ -228,9 +144,9 @@
     0
    ],
    "takeoff": 0,
-   "impact": 2.857,
-   "lead": 0.334,
-   "lift": 0
+   "impact": 0.226,
+   "lead": 0.667,
+   "lift": 1.063
   },
   "sitDown": {
    "file": "animations/Stand To Sit.fbx",
@@ -253,9 +169,30 @@
    "lead": 0.147,
    "lift": 0
   },
-  "kick": {
-   "file": "animations/Kicking.fbx",
-   "seconds": 2.167,
+  "down": {
+   "file": "animations/Descending Stairs.fbx",
+   "seconds": 0.933,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 0.032,
+   "lead": 0.207,
+   "lift": 0.003
+  },
+  "crouchWalk": {
+   "file": "animations/Crouched Walking.fbx",
+   "seconds": 1.033,
    "tracks": 47,
    "bones": 57,
    "height": 105.995,
@@ -270,12 +207,12 @@
     0
    ],
    "takeoff": 0,
-   "impact": 2.035,
-   "lead": 0.591,
-   "lift": 0.018
+   "impact": 0.733,
+   "lead": 0.258,
+   "lift": 0.031
   },
-  "run": {
-   "file": "animations/Running.fbx",
+  "fall": {
+   "file": "animations/Falling Idle.fbx",
    "seconds": 0.7,
    "tracks": 53,
    "bones": 65,
@@ -290,10 +227,31 @@
     0,
     0
    ],
-   "takeoff": 0.033,
-   "impact": 0.2,
-   "lead": 0.286,
-   "lift": 0.177
+   "takeoff": 0,
+   "impact": 0.3,
+   "lead": 0.143,
+   "lift": 0.37
+  },
+  "walk@male": {
+   "file": "animations/WalkingM.fbx",
+   "seconds": 1.033,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 0.767,
+   "lead": 0.258,
+   "lift": 0.007
   },
   "up": {
    "file": "animations/Ascending Stairs.fbx",
@@ -315,6 +273,48 @@
    "impact": 0,
    "lead": 0.19,
    "lift": 0.505
+  },
+  "punch": {
+   "file": "animations/Cross Punch.fbx",
+   "seconds": 2,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.995,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 1.833,
+   "lead": 0.467,
+   "lift": 0.003
+  },
+  "run": {
+   "file": "animations/Running.fbx",
+   "seconds": 0.7,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0.033,
+   "impact": 0.2,
+   "lead": 0.286,
+   "lift": 0.177
   },
   "talk-talking1": {
    "file": "animations/Talking1.fbx",
@@ -358,90 +358,6 @@
    "lead": 0,
    "lift": 0.001
   },
-  "crouchWalk": {
-   "file": "animations/Crouched Walking.fbx",
-   "seconds": 1.033,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0.733,
-   "lead": 0.258,
-   "lift": 0.031
-  },
-  "clap": {
-   "file": "animations/Clapping.fbx",
-   "seconds": 1.167,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0,
-   "lead": 0,
-   "lift": 0
-  },
-  "push": {
-   "file": "animations/Pushing.fbx",
-   "seconds": 3.967,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0.727,
-   "lead": 0.7,
-   "lift": 0.03
-  },
-  "turnR": {
-   "file": "animations/Right Turn.fbx",
-   "seconds": 0.933,
-   "tracks": 47,
-   "bones": 57,
-   "height": 105.995,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 0.386,
-   "lead": 0.828,
-   "lift": 0.006
-  },
   "talk-talking": {
    "file": "animations/Talking.fbx",
    "seconds": 5.167,
@@ -462,27 +378,6 @@
    "impact": 4.633,
    "lead": 0.31,
    "lift": 0.001
-  },
-  "back": {
-   "file": "animations/Walking Backwards.fbx",
-   "seconds": 1.5,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0,
-   "impact": 1.3,
-   "lead": 0.333,
-   "lift": 0.003
   },
   "walk": {
    "file": "animations/Walking.fbx",
@@ -505,27 +400,6 @@
    "lead": 0.276,
    "lift": 0.025
   },
-  "jump": {
-   "file": "animations/Jump.fbx",
-   "seconds": 2.6,
-   "tracks": 53,
-   "bones": 65,
-   "height": 105.631,
-   "facing": [
-    0,
-    0,
-    1
-   ],
-   "left": [
-    1,
-    0,
-    0
-   ],
-   "takeoff": 0.7,
-   "impact": 1.333,
-   "lead": 0.551,
-   "lift": 0.943
-  },
   "strafeL": {
    "file": "animations/Left Strafe Walk.fbx",
    "seconds": 0.933,
@@ -546,6 +420,69 @@
    "impact": 0.257,
    "lead": 0.31,
    "lift": 0.025
+  },
+  "wave": {
+   "file": "animations/Waving.fbx",
+   "seconds": 0.533,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.245,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 0.251,
+   "lead": 0.471,
+   "lift": 0
+  },
+  "idle": {
+   "file": "animations/Breathing Idle.fbx",
+   "seconds": 9.933,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 2.857,
+   "lead": 0.334,
+   "lift": 0
+  },
+  "strafeR": {
+   "file": "animations/Right Strafe Walk.fbx",
+   "seconds": 0.933,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 0.74,
+   "lead": 0.276,
+   "lift": 0.03
   },
   "climb": {
    "file": "animations/Climbing.fbx",
@@ -568,12 +505,12 @@
    "lead": 0.147,
    "lift": 0.027
   },
-  "wave": {
-   "file": "animations/Waving.fbx",
-   "seconds": 0.533,
+  "sitIdle": {
+   "file": "animations/Sitting Idle.fbx",
+   "seconds": 4.3,
    "tracks": 47,
    "bones": 57,
-   "height": 105.245,
+   "height": 105.995,
    "facing": [
     0,
     0,
@@ -585,53 +522,116 @@
     0
    ],
    "takeoff": 0,
-   "impact": 0.251,
-   "lead": 0.471,
+   "impact": 2.084,
+   "lead": 0.346,
    "lift": 0
+  },
+  "back": {
+   "file": "animations/Walking Backwards.fbx",
+   "seconds": 1.5,
+   "tracks": 53,
+   "bones": 65,
+   "height": 105.631,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 1.3,
+   "lead": 0.333,
+   "lift": 0.003
+  },
+  "talk-talking2": {
+   "file": "animations/Talking2.fbx",
+   "seconds": 3.767,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.995,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 2.433,
+   "lead": 0.637,
+   "lift": 0
+  },
+  "push": {
+   "file": "animations/Pushing.fbx",
+   "seconds": 3.967,
+   "tracks": 47,
+   "bones": 57,
+   "height": 105.995,
+   "facing": [
+    0,
+    0,
+    1
+   ],
+   "left": [
+    1,
+    0,
+    0
+   ],
+   "takeoff": 0,
+   "impact": 0.727,
+   "lead": 0.7,
+   "lift": 0.03
   }
  },
  "body": {
   "file": "avatars/eidos.glb",
   "clips": [
-   "fall",
-   "down",
-   "strafeR",
-   "land",
-   "crouch",
-   "punch",
-   "sitIdle",
-   "talk-talking2",
-   "standUp",
-   "idle",
-   "sitDown",
    "kick",
-   "run",
+   "jump",
+   "clap",
+   "crouch",
+   "turnR",
+   "standUp",
+   "land",
+   "sitDown",
+   "down",
+   "crouchWalk",
+   "fall",
    "up",
+   "punch",
+   "run",
    "talk-talking1",
    "turnL",
-   "crouchWalk",
-   "clap",
-   "push",
-   "turnR",
    "talk-talking",
-   "back",
    "walk",
-   "jump",
    "strafeL",
-   "climb",
    "wave",
-   "talk-talking2~m",
-   "talk-talking2~2",
-   "talk-talking2~m~2",
+   "idle",
+   "strafeR",
+   "climb",
+   "sitIdle",
+   "back",
+   "talk-talking2",
+   "push",
    "talk-talking1~m",
    "talk-talking1~2",
    "talk-talking1~m~2",
    "talk-talking~m",
    "talk-talking~2",
    "talk-talking~m~2",
-   "Utalk-talking2",
+   "talk-talking2~m",
+   "talk-talking2~2",
+   "talk-talking2~m~2",
    "Utalk-talking1",
-   "Utalk-talking"
+   "Utalk-talking",
+   "Utalk-talking2"
   ]
  }
 }

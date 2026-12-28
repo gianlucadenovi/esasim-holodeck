@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 14 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 18 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -1187,12 +1187,12 @@ function render(ctx) {
   var css = document.createElement('style');
   css.textContent = [
     '.vr-bar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;z-index:6}',
-    '.vr-btn{background:#20263a;color:#e8ebf2;border:1px solid #39415c;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit}',
+    '.vr-btn{background:#20263a;color:#e8ebf2;border:1px solid #39415c;border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit}',
     '.vr-btn:hover{background:#2a3250}.vr-btn.on{background:#2f4ae0;border-color:#4f68ff}.vr-btn:disabled{opacity:.45;cursor:default}',
     // the icons at the top right (white; red when off), and the tabs at the left and right edges (people, chat)
     '.vr-tr{position:absolute;top:10px;right:10px;display:flex;gap:6px;align-items:center;z-index:7}',
     '.vr-live{order:-1;padding:5px 11px;border-radius:5px;background:#e5243b;color:#fff;font:800 13px/18px system-ui,sans-serif;letter-spacing:.1em;box-shadow:0 2px 10px rgba(229,36,59,.45);cursor:default;user-select:none}',
-    '.vr-ico{position:relative;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(20,24,36,.86);color:#fff;border:1px solid #39415c;border-radius:10px;cursor:pointer;font:600 16px system-ui,sans-serif}',
+    '.vr-ico{position:relative;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(20,24,36,.86);color:#fff;border:1px solid #39415c;border-radius:50%;cursor:pointer;font:600 16px system-ui,sans-serif}',
     '.vr-ico:hover{background:#2a3250}.vr-ico.on{background:#2f4ae0;border-color:#4f68ff}.vr-ico.off{color:#ff4b4b;border-color:#8a2c2c;background:rgba(58,14,18,.9)}.vr-ico.off:hover{background:rgba(80,20,24,.95)}',
     '.vr-ico svg,.vr-tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
     '.vr-ico.rec{color:#ff3b3b;border-color:#ff3b3b;animation:vrRec 1.2s ease-in-out infinite}@keyframes vrRec{50%{box-shadow:0 0 0 4px rgba(255,59,59,.3)}}',
@@ -7876,7 +7876,9 @@ function render(ctx) {
     setRig(0, 0, 0);
     applyDirectorDef({ mode: 'follow', target: 'user', distance: 3.2, side: 1.4 });
     claude.def = null; claude.fileId = null; checkClaudeFile();
-    refreshWorldList(true).then(function () { if (!world) showLobbyMenu(); });
+    lobbyUi.loading = true; if (!xrOn()) showLobbyMenu();   // (the worlds page at once, while the list comes: nothing of the 3D view shows before it)
+    var listed = function () { lobbyUi.loading = false; if (!world) showLobbyMenu(true); };
+    refreshWorldList(true).then(listed, listed);
     sendEvent({ type: 'lobby' });
   }
   function openWorld(slug, name) {
@@ -8235,7 +8237,17 @@ function render(ctx) {
   }
   // ---- the lobby as a page (not in VR): a search box, filters, a sort, and the cards of all your worlds
   var lobbyUi = { q: '', filter: 'all', sort: 'order', root: null, grid: null, count: null, chips: null, acts: null };
+  // the Holodeck lettering (Orbitron, SIL Open Font License: fonts/Orbitron-OFL.txt), from the project's assets
+  function holoFont() {
+    if (holoFont.done) return; holoFont.done = true;
+    if (typeof FontFace === 'undefined' || !document.fonts) return;
+    [['fonts/orbitron-900.woff2', '900'], ['fonts/orbitron-600.woff2', '600']].forEach(function (f) {
+      var a = ctx.assets.find(f[0]); if (!a) return;
+      ctx.assets.buffer(a).then(function (buf) { var ff = new FontFace('Holo', buf, { weight: f[1] }); return ff.load().then(function () { document.fonts.add(ff); }); }).catch(function () { });
+    });
+  }
   function lobbyStyle() {
+    holoFont();
     if (lobbyStyle.done) return; lobbyStyle.done = true;   // (once per engine version: a new version replaces the former one's style)
     var old0 = document.getElementById('holo-lobby-css'); if (old0 && old0.parentNode) old0.parentNode.removeChild(old0);
     var st = document.createElement('style'); st.id = 'holo-lobby-css';
@@ -8245,7 +8257,7 @@ function render(ctx) {
       '.hl-page{width:100%;max-width:1240px;box-sizing:border-box;margin:0 auto;padding:28px 32px 40px;color:#e8ebf2;font:14px Inter,system-ui,sans-serif}',
       '.hl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}.hl-acts{display:flex;gap:10px}',
       '.hl-top h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}.hl-top .sub{color:#8f98ad;margin-top:4px}',
-      '.hl-btn{border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#2f4ae0;color:#fff}.hl-btn:hover{background:#3d58f0}',
+      '.hl-btn{border:0;border-radius:10px;padding:10px 16px;font:600 12.5px Holo,Orbitron,Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:#2f4ae0;color:#fff}.hl-btn:hover{background:#3d58f0}',
       '.hl-btn.ghost{background:#1d2335;color:#dfe5ff;border:1px solid #39415c}.hl-btn.ghost:hover{border-color:#4f68ff}',
       '.hl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}.hl-chips{display:flex;flex-wrap:wrap;gap:8px}',
       '.hl-search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#141927;border:1px solid #2c3450;border-radius:10px;padding:0 12px;color:#c9d1e3}.hl-search:focus-within{border-color:#4f68ff}',
@@ -8255,16 +8267,16 @@ function render(ctx) {
       '.hl-sort{background:#141927;border:1px solid #2c3450;color:#c9d1e3;border-radius:10px;padding:9px 10px;font:13px Inter,system-ui,sans-serif;cursor:pointer}',
       '.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}',
       '.hl-card{position:relative;background:#151a28;border:1px solid #262e45;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}',
-      '.hl-card:hover,.hl-card:focus-visible{transform:translateY(-3px);border-color:#4f68ff;box-shadow:0 12px 30px rgba(0,0,0,.45);outline:0}',
+      '.hl-card:hover,.hl-card:focus-visible{transform:translateY(-3px);border-color:rgba(140,220,255,.45);box-shadow:0 0 0 1px rgba(120,215,255,.18),0 0 18px rgba(80,195,255,.45),0 0 46px rgba(50,140,255,.28),0 14px 30px rgba(0,0,0,.45);outline:0}',
       '.hl-card .th{aspect-ratio:16/10;background:#222a40 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#7f93e8}',
-      '.hl-card .bd{padding:12px 14px 14px}.hl-card b{display:block;font-size:16px;margin-bottom:4px}.hl-card small{color:#8f98ad;font-size:12.5px}',
+      '.hl-card .bd{padding:12px 14px 14px}.hl-card b{display:block;font:600 14px Holo,Orbitron,Inter,system-ui,sans-serif;letter-spacing:.04em;margin-bottom:6px}.hl-card small{color:#8f98ad;font-size:12.5px}',
       '.hl-card .tag{position:absolute;top:10px;left:10px;background:rgba(10,13,22,.82);color:#cfe0ff;border:1px solid #3b4b7a;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600}',
       '.hl-card.new .th{background:#11151f;color:#9fb0ff;font-weight:400}.hl-card.new{border-style:dashed}',
       '.hl-empty{color:#8f98ad;padding:40px 0;text-align:center;grid-column:1/-1}',
       '.hl-card .sh{position:absolute;top:10px;right:10px;background:rgba(10,13,22,.82);color:#dfe5ff;border:1px solid #3b4b7a;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;opacity:.95;transition:opacity .15s,background .15s}',
       '.hl-card:hover .sh,.hl-card:focus-visible .sh{opacity:1}.hl-card .sh:hover{border-color:#4f68ff;background:#2f4ae0;color:#fff}',
       '.hl-card.off{cursor:default;opacity:.55}.hl-card.off:hover{transform:none;box-shadow:none;border-color:#262e45}',
-      '.hl-sec{margin:38px 0 14px;font-size:19px;font-weight:700}.hl-sec small{font-weight:400;color:#8f98ad;margin-left:10px;font-size:13px}',
+      '.hl-sec{margin:38px 0 14px;font:600 16px Holo,Orbitron,Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e3f4ff}.hl-sec small{font:400 13px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#8f98ad;margin-left:12px}',
       '.hl-dlg{position:fixed;inset:0;z-index:60;background:rgba(5,7,12,.72);display:flex;align-items:flex-start;justify-content:center;padding-top:9vh}',
       '.hl-dbox{width:min(580px,92vw);max-height:78vh;overflow:auto;box-sizing:border-box;background:#151a28;border:1px solid #2c3450;border-radius:14px;padding:20px 22px;color:#e8ebf2;font:14px Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}',
       '.hl-dbox h3{margin:0 0 6px;font-size:18px}.hl-dbox p{margin:0 0 14px;color:#8f98ad;line-height:1.45}.hl-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
@@ -8273,12 +8285,18 @@ function render(ctx) {
       '.hl-sl{margin-top:14px;border-top:1px solid #262e45}.hl-si{padding:12px 0;border-bottom:1px solid #262e45}.hl-si b{display:block}.hl-si small{color:#8f98ad}',
       '.hl-mini{border:1px solid #39415c;background:#1d2335;color:#dfe5ff;border-radius:8px;padding:5px 10px;font:12.5px Inter,system-ui,sans-serif;cursor:pointer}.hl-mini:hover{border-color:#4f68ff}.hl-mini.red{border-color:#7a3340;color:#ffc9d0}',
       '.hl-err{color:#ff9aa8;min-height:18px;margin-top:8px;font-size:13px}',
-      '.hl-hero{text-align:center;margin:22px 0 34px}.hl-hero h1{margin:0 0 18px;font-size:40px;font-weight:800;letter-spacing:-.02em}',
+      '.hl-hero{text-align:center;margin:22px 0 34px}.hl-hero h1{margin:0 0 6px;font:900 58px/1.1 Holo,Orbitron,Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(180deg,#ffffff 0%,#e4f8ff 36%,#8adcff 56%,#3a9be0 78%,#9fe3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(90,205,255,.6)) drop-shadow(0 0 26px rgba(40,140,255,.35))}',
+      '.hl-tag{font:600 12.5px Holo,Orbitron,Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c7ecff;text-shadow:0 0 8px rgba(90,205,255,.55);margin:0 0 22px}',
       '.hl-hero .hl-search{max-width:640px;margin:0 auto;padding:2px 14px;border-radius:12px}.hl-hero .hl-search input{font-size:15px;padding:12px 0}.hl-hero .sub{color:#8f98ad;margin-top:12px;font-size:13.5px}',
       '.hl-sech{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.hl-sech .hl-sec{margin:0}.hl-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}',
       '.hl-acc{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#9fb6ff}.hl-acc svg{flex:none}.hl-acc.paused{color:#8f98ad}',
       '.hl-rights{display:flex;gap:6px;margin-top:9px}.hl-right{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#1f2a48;color:#cfe0ff;border:1px solid #33447a}',
-      '.hl-right.no{background:transparent;color:#4b5470;border-color:#262e45}'
+      '.hl-right.no{background:transparent;color:#4b5470;border-color:#262e45}',
+      '.hl-page{position:relative}.hl-snd{position:absolute;top:24px;right:32px;width:40px;height:40px;border-radius:12px;border:1px solid #2c3450;background:#141927;color:#dfe9ff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:box-shadow .15s,border-color .15s}',
+      '.hl-snd:hover{box-shadow:0 0 14px rgba(80,195,255,.45);border-color:rgba(140,220,255,.45)}.hl-snd.off{color:#ff6b6b;border-color:#6a2a30}',
+      '.hl-btn{font:600 14px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}.hl-card b{font:600 16px Inter,system-ui,sans-serif;letter-spacing:0}',
+      '.hl-sec{font:700 19px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#e8ebf2}.hl-tag{font:600 12.5px Inter,system-ui,sans-serif}',
+      '.hl-btn,.hl-sort,.hl-mini,.hl-search,.hl-hero .hl-search,.hl-snd,.hl-dbox input[type=text]{border-radius:999px}.hl-search,.hl-hero .hl-search{padding-left:18px;padding-right:18px}.hl-sort{padding-left:14px;padding-right:10px}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -8291,14 +8309,15 @@ function render(ctx) {
       menuHtml.innerHTML = '';
       var pg = document.createElement('div'); pg.className = 'hl-page';
       // Holodeck, the search under it (both centred); then your worlds (filters, sort, New world) and the worlds shared with you
-      pg.innerHTML = '<div class="hl-hero"><h1>Holodeck</h1><label class="hl-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      pg.innerHTML = '<button class="hl-snd" type="button" aria-label="Sounds"></button><div class="hl-hero"><h1>Holodeck</h1><div class="hl-tag">Collaborative VR environment with AI</div><label class="hl-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
         '<input type="search" placeholder="Search worlds" aria-label="Search worlds"></label><div class="sub hl-ro" style="display:none"></div></div>' +
         '<div class="hl-mine"><div class="hl-sech"><div class="hl-sec">Your worlds<small class="hl-cnt"></small></div><div class="hl-tools"><div class="hl-chips"></div>' +
         '<select class="hl-sort" aria-label="Sort the worlds"><option value="order">World order</option><option value="visited">Last visited first</option><option value="saved">Recently saved</option><option value="name">Name A\u2013Z</option><option value="objects">Most objects</option></select><div class="hl-acts"></div></div></div>' +
         '<div class="hl-grid"></div></div><div class="hl-shared"></div>';
       menuHtml.appendChild(pg);
       ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { pg.addEventListener(t, function (e) { e.stopPropagation(); }); });
-      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.hl-cnt'); L.mine = pg.querySelector('.hl-mine'); L.ro = pg.querySelector('.hl-ro'); L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
+      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.hl-cnt'); L.mine = pg.querySelector('.hl-mine'); L.ro = pg.querySelector('.hl-ro'); L.snd = pg.querySelector('.hl-snd');
+      L.snd.onclick = function () { toggleSounds(); sndBtnDraw(); uiSound('click'); }; L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
       var inp = pg.querySelector('input'); inp.value = L.q;
       inp.oninput = function () { L.q = inp.value; lobbyGrid(); };
       inp.onkeydown = function (e) { if (e.key === 'Enter') { var f = L.root.querySelector('.hl-card:not(.new):not(.off)'); if (f) f.click(); } else if (e.key === 'Escape') { inp.value = ''; L.q = ''; lobbyGrid(); } };
@@ -8311,7 +8330,34 @@ function render(ctx) {
     L.acts.innerHTML = '';
     if (headset && !xrOn()) { var vb = document.createElement('button'); vb.className = 'hl-btn ghost'; vb.textContent = 'Enter VR'; vb.title = 'Headset found: pick or make a world in VR'; vb.onclick = function () { enterVr(); }; L.acts.appendChild(vb); }
     var nb = document.createElement('button'); nb.className = 'hl-btn'; nb.textContent = '+ New world'; nb.title = 'Start from an empty floor'; nb.onclick = function () { newWorld(); }; L.acts.appendChild(nb);
-    lobbyGrid(); sharedLoad(); mySharesLoad();
+    sndBtnDraw(); lobbyGrid(); sharedLoad(); mySharesLoad();
+  }
+  // the worlds page's own sounds: a soft tick as the pointer comes over a world, a chime as you open one (made here,
+  // no files; off with the sound switch at the top right of the page, the same as the view's)
+  function uiSound(kind) {
+    if (!soundsOn) return;
+    var cx = audioContext(); if (!cx) return;
+    if (cx.state === 'suspended') { if (kind === 'hover') return; cx.resume(); }   // (the browser lets sound play after a click)
+    try {
+      var t0 = cx.currentTime + 0.005, o = cx.createOscillator(), g = cx.createGain(); o.connect(g); g.connect(cx.destination);
+      if (kind === 'hover') {
+        o.type = 'sine'; o.frequency.setValueAtTime(1500, t0); o.frequency.exponentialRampToValueAtTime(1900, t0 + 0.05);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.035, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+        o.start(t0); o.stop(t0 + 0.08); return;
+      }
+      o.type = 'triangle'; o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(1040, t0 + 0.12);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+      o.start(t0); o.stop(t0 + 0.3);
+      var o2 = cx.createOscillator(), g2 = cx.createGain(); o2.connect(g2); g2.connect(cx.destination); o2.type = 'sine'; o2.frequency.setValueAtTime(1560, t0 + 0.06);
+      g2.gain.setValueAtTime(0.0001, t0 + 0.06); g2.gain.exponentialRampToValueAtTime(0.04, t0 + 0.08); g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+      o2.start(t0 + 0.06); o2.stop(t0 + 0.36);
+    } catch (e) { }
+  }
+  function uiSounds(b) { b.addEventListener('mouseenter', function () { uiSound('hover'); }); b.addEventListener('click', function () { uiSound('click'); }, true); }
+  function sndBtnDraw() {
+    var b = lobbyUi.snd; if (!b) return;
+    b.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/>' + (soundsOn ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>' : '<path d="M23 9l-6 6M17 9l6 6"/>') + '</svg>';
+    b.title = soundsOn ? 'Sounds on: click to turn them off' : 'Sounds off: click to turn them on'; b.classList.toggle('off', !soundsOn);
   }
   function readOnly() { return !GUEST && ctx.editable === false; }
   function lobbyGrid() {
@@ -8349,13 +8395,13 @@ function render(ctx) {
       var t = document.createElement('b'); t.textContent = w.name; bd.appendChild(t);
       var m = document.createElement('small'); m.textContent = w.count + ' object' + (w.count === 1 ? '' : 's') + (w.updated ? ' \u00b7 saved ' + ago(w.updated) : ''); bd.appendChild(m);
       accessLine(bd, myShares.byWorld[w.slug]);
-      b.appendChild(bd); b.onclick = function () { openWorld(w.slug, w.name); }; L.grid.appendChild(b);
+      b.appendChild(bd); b.onclick = function () { openWorld(w.slug, w.name); }; uiSounds(b); L.grid.appendChild(b);
     });
-    if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = all.length ? 'No worlds match ' + (q ? '\u201c' + L.q.trim() + '\u201d' : 'this filter') + '.' : 'No worlds yet: start a new one.'; L.grid.appendChild(e0); }
+    if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = all.length ? 'No worlds match ' + (q ? '\u201c' + L.q.trim() + '\u201d' : 'this filter') + '.' : (L.loading ? 'Loading your worlds\u2026' : 'No worlds yet: start a new one.'); L.grid.appendChild(e0); }
     if (!q && L.filter === 'all') {
       var nc = document.createElement('button'); nc.className = 'hl-card new'; nc.title = 'Start from an empty floor';
       nc.innerHTML = '<div class="th">+</div><div class="bd"><b>New world</b><small>Start from an empty floor</small></div>';
-      nc.onclick = function () { newWorld(); }; L.grid.appendChild(nc);
+      nc.onclick = function () { newWorld(); }; uiSounds(nc); L.grid.appendChild(nc);
     }
     sharedDraw();
   }
@@ -8441,7 +8487,7 @@ function render(ctx) {
         if (typeof ctx.openUrl === 'function') ctx.openUrl(s.url);
         note('Opening ' + nm + ' in a new tab\u2026');
       };
-      g.appendChild(b);
+      uiSounds(b); g.appendChild(b);
     });
     if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = 'No shared worlds match \u201c' + L.q.trim() + '\u201d.'; g.appendChild(e0); }
   }
@@ -9819,7 +9865,9 @@ function render(ctx) {
   // the name tag over the presenter's head: the character's name ("Claude" only for the robot), redrawn when it changes
   every(function () {
     var t = claude && claude.tag; if (!t) return;
-    var n = presenterName(); if (n === claude.tagName) return; claude.tagName = n;
+    var n = presenterName();
+    if (SHARE && SHARE.owner) n = String(SHARE.owner).split(/\s+/)[0] + '\u2019s ' + n;   // (in a world shared with you: whose assistant it is)
+    if (n === claude.tagName) return; claude.tagName = n;
     var c = document.createElement('canvas'), g = c.getContext('2d'); g.font = 'bold 54px system-ui,sans-serif';
     var w = Math.max(256, Math.ceil(g.measureText(n).width) + 64); c.width = w; c.height = 96; g = c.getContext('2d');
     g.fillStyle = '#c4623f'; roundRect(g, 4, 8, w - 8, 80, 22); g.fill();

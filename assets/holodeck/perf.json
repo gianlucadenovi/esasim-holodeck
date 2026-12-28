@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-28T06:58:18.517Z",
+ "updated": "2026-12-28T07:17:15.911Z",
  "fps": 120,
- "frames": 3445,
- "since": "2026-12-28T06:57:48.491Z",
+ "frames": 3519,
+ "since": "2026-12-28T07:16:45.866Z",
  "prof": {
-  "frames": 3444,
-  "update_ms": 0.76,
+  "frames": 3518,
+  "update_ms": 0.73,
   "flare_ms": 0,
-  "draw_cpu_ms": 0.16,
-  "draw_gpu_ms": 4.88,
-  "calls": 2,
-  "tris": 619,
-  "programs": 57,
-  "textures": 67,
-  "geometries": 46,
+  "draw_cpu_ms": 0.02,
+  "draw_gpu_ms": 1.64,
+  "calls": 1,
+  "tris": 12,
+  "programs": 12,
+  "textures": 12,
+  "geometries": 21,
   "canvas": [
    3958,
    2096
@@ -29,8 +29,8 @@
    "feet": 0,
    "hands": 0,
    "director": 0.01,
-   "avatar": 0.53,
-   "assistant": 0.05,
+   "avatar": 0.49,
+   "assistant": 0.06,
    "room": 0,
    "steps": 0,
    "before_sounds": 0,
@@ -38,41 +38,25 @@
    "sun": 0,
    "physics": 0.07,
    "probe_loading_diag": 0.01,
-   "mirror_bodies": 0.02,
+   "mirror_bodies": 0.03,
    "comms_menu": 0.01,
    "director_portals_misc": 0.01
   },
   "renders": {
-   "view": {
-    "per_frame": 0.05,
-    "ms_each": 2.5,
-    "calls_each": 16,
-    "from": null
-   },
-   "other:OrthographicCamera": {
-    "per_frame": 0.51,
-    "ms_each": 0.01,
-    "calls_each": 1,
-    "from": {
-     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9552:111) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 2,
-     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9553:125) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 4,
-     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9555:149) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 3
-    }
-   },
-   "other:OrthographicCamera(screen)": {
-    "per_frame": 0.05,
-    "ms_each": 0.01,
-    "calls_each": 1,
-    "from": {
-     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9557:141) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
-    }
-   },
    "other:PerspectiveCamera": {
     "per_frame": 0.01,
-    "ms_each": 1.96,
+    "ms_each": 3.07,
     "calls_each": 4,
     "from": {
-     "at Tl.update (three.js:5:6688) < at updateMirrorBodies (runtime.js?v=20261217-voice1:853:18), <anonymous>:4331:17) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10198:37) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
+     "at Tl.update (three.js:5:6688) < at updateMirrorBodies (runtime.js?v=20261217-voice1:857:18), <anonymous>:4331:17) < at loop (runtime.js?v=20261217-voice1:857:18), <anonymous>:10246:37) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
+    }
+   },
+   "other:OrthographicCamera": {
+    "per_frame": 0.03,
+    "ms_each": 0.04,
+    "calls_each": 1,
+    "from": {
+     "at lo._textureToCubeUV (three.js:3571:28157) < at lo._fromTexture (three.js:3571:26311) < at lo.fromCubemap (three.js:3571:25075) < at updateMirrorBodies (runtime.js?v=20261217-voice1:857:18), <anonymous>:4332:36) < at loop (runtime.js?v=20261217-voice1:857:18), <anonymous>:10246:37)": 1
     }
    }
   },
@@ -84,23 +68,17 @@
  },
  "stalls": [
   {
-   "t": "2026-12-28T06:57:50.452Z",
-   "ms": 352,
+   "t": "2026-12-28T07:16:49.097Z",
+   "ms": 144,
    "xr": false,
    "before": [
-    "body reflections 21ms",
-    "compiled 41 new shaders 99ms"
+    "body reflections 92ms",
+    "compiled 10 new shaders 99ms"
    ]
   },
   {
-   "t": "2026-12-28T06:57:54.122Z",
-   "ms": 330,
-   "xr": false,
-   "before": []
-  },
-  {
-   "t": "2026-12-28T06:58:09.728Z",
-   "ms": 212,
+   "t": "2026-12-28T07:16:49.951Z",
+   "ms": 332,
    "xr": false,
    "before": []
   }

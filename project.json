@@ -14,7 +14,7 @@
         {
             "name": "Holodeck",
             "file": "blueprints/holodeck.json",
-            "published_version": 13,
+            "published_version": 17,
             "nodes": 2
         }
     ],
@@ -26,7 +26,7 @@
         },
         {
             "id": "ws-holodeck-vr-world",
-            "version": 14,
+            "version": 18,
             "name": "Holodeck VR world"
         }
     ]
