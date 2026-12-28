@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 5 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 13 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -1111,6 +1111,11 @@ function render(ctx) {
   var LOBBY_CLAUDE = 'worlds/claude-lobby.json';
   var world = null;                                     // the world you are in ({slug, name, file, claudeFile}); null: the lobby
   var GUEST = ctx.guest || null;                        // a guest who came in with a guest link: {name, room, label}
+  var SHARE = GUEST && GUEST.share ? GUEST.share : null; // a visitor of a world shared with them (signed in): {id, owner, world, name, perms: {talk, chat, move}}
+  function shareNo(what) { note({ move: 'The owner of this world lets visitors look around, not move things', talk: 'The owner of this world has not turned talking on for visitors: write in the chat', chat: 'The owner of this world has not turned the chat on for visitors' }[what] || 'Not allowed here'); }
+  function shareEdits() { return !!(SHARE && SHARE.perms.edit && !hostPeer()); }   // (a visitor the owner lets change the world, with the owner not here: their page saves it)
+  var shareSaveT = 0;
+  function shareSaveSoon() { clearTimeout(shareSaveT); shareSaveT = setTimeout(function () { if (dirty && shareEdits() && world) saveWorld(); }, 4000); }
   // the recorder: a guest page opened with #rec (the worker's browser): no body, no controls, the host's camera, recorded
   var REC = false;   // (no recorder page: streaming is in Holodeck PRO)
   if (GUEST) PHYS_MODE = 'off';                         // (the host's browser keeps the physics: a guest's world follows it)
@@ -1586,7 +1591,6 @@ function render(ctx) {
   var camera = new THREE.PerspectiveCamera(70, 1, 0.03, 800);
   camera.position.set(0, 1.65, 0); camera.layers.enable(PROP_LAYER); rig.add(camera);
   var saved = (hotState && hotState.saved) || ctx.state || {};
-  var START_WORLD = 'world-1';   // (where a first visit starts: no lobby to pick from)
   var look = { yaw: 0, pitch: -0.12 };
   if (saved.rig) { rig.position.set(saved.rig.x || 0, 0, saved.rig.z == null ? 4 : saved.rig.z); rig.rotation.y = saved.rig.yaw || 0; } else rig.position.set(0, 0, 4);
   var xrActive = false;                                 // from the moment the headset's session is ours (three.js says so a frame later)
@@ -5279,6 +5283,7 @@ function render(ctx) {
   function maybePicker() {
     if (picker.shown) return;
     var l = avatarFiles(); if (!l.length) return;
+    if (!GUEST && myAvatar && l.indexOf(myAvatar) >= 0) { picker.shown = true; splashEnd(); return; }   // (the host chose a body before: that one, no picker (Settings › Your body changes it); guests always choose)
     picker.shown = true; showPicker(l);
   }
   on('assets', function () { later(maybePicker, 300); }); later(maybePicker, 1800);
@@ -6721,6 +6726,7 @@ function render(ctx) {
   }
   function grab(h) {
     var t = grabTarget(h); if (!t) return;
+    if (SHARE && !SHARE.perms.move) { shareNo('move'); return; }
     var hm = handMatrix(h, t.ray);
     if (t.kind === 'director') {
       director.prop.updateMatrixWorld();
@@ -7640,6 +7646,7 @@ function render(ctx) {
     try { roomEvent({ t: 'micdiag', what: what, name: (e && e.name) || '', msg: String((e && (e.message || e)) || '').slice(0, 300), ua: navigator.userAgent, dev: micDevice || '', via: typeof ctx.microphone === 'function' ? 'page' : 'frame' }); } catch (er) { }
   }
   function toggleMic() {
+    if (!micOn && SHARE && !SHARE.perms.talk) { shareNo('talk'); return; }
     if (!micOn && GUEST && micsLocked()) { note('Microphones are off (the host turned them off): write in the chat'); return; }
     if (micAsking && !micOn) { note('Still waiting for the browser to allow the microphone: look for the microphone icon by the address bar'); return; }
     if (micOn) {
@@ -7810,7 +7817,7 @@ function render(ctx) {
   function togglePause() { physicsPaused = !physicsPaused; note(physicsPaused ? 'Physics paused' : 'Physics running'); lastStat = ''; }
 
   // ---------------------------------------------------------------- worlds: the lobby, opening, making and saving them
-  function markDirty() { if (GUEST) return; if (world && !dirty) { dirty = true; lastStat = ''; updateWorldUi(); } }
+  function markDirty() { if (GUEST && !shareEdits()) return; if (world && !dirty) { dirty = true; lastStat = ''; updateWorldUi(); } }
   function setRig(x, z, yaw) { rig.position.set(x, 0, z); rig.rotation.y = yaw || 0; look.yaw = 0; }
   function slugOf(name) {
     var base = String(name || 'world').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'world', s = base, n = 2;
@@ -7873,6 +7880,7 @@ function render(ctx) {
     sendEvent({ type: 'lobby' });
   }
   function openWorld(slug, name) {
+    if (SHARE && slug !== SHARE.world) { note('That world is not shared with you: only ' + (SHARE.name || SHARE.world) + ' is'); return; }
     hideMenu(); clearWorld();
     world = { slug: slug, name: name || slug, file: 'worlds/' + slug + '/scene.json', claudeFile: 'worlds/' + slug + '/claude.json', first: true };
     if (!GUEST) putQuiet('holodeck/host-world.json', JSON.stringify({ world: slug, name: name || slug, t: new Date().toISOString() }));   // (the guests come here, and follow)
@@ -7890,7 +7898,7 @@ function render(ctx) {
     sendEvent({ type: 'world-open', world: slug, name: world.name });
   }
   function canSave() {
-    if (GUEST) { note('Guests do not save worlds: the host does'); return false; }
+    if (GUEST && !shareEdits()) { note(SHARE && SHARE.perms.edit ? 'The owner is here: their Holodeck saves the world' : 'Guests do not save worlds: the host does'); return false; }
     if (ctx.assets && typeof ctx.assets.put === 'function') return true;
     note('This EsaSim does not let views save files yet (ctx.assets.put): deploy the staging changes'); return false;
   }
@@ -8022,7 +8030,7 @@ function render(ctx) {
       kind: 'esasim.world/1', name: w.name, updated: now, objects: objs,
       pins: markerList.map(function (m) { return { label: m.label, pos: r3(m.pos) }; }),
       director: directorDoc(),
-      spawn: { pos: r3([rig.position.x, 0, rig.position.z]), yaw: Math.round((rig.rotation.y + look.yaw) / C.DEG) }
+      spawn: SHARE && sceneDef.spawn ? sceneDef.spawn : { pos: r3([rig.position.x, 0, rig.position.z]), yaw: Math.round((rig.rotation.y + look.yaw) / C.DEG) }   // (a visitor's save keeps where the owner starts)
     });
     if (!doc.created) doc.created = now;
     var thumb = sceneDef.cover === 'photo' && sceneDef.thumb ? sceneDef.thumb : snapshot(); if (thumb) doc.thumb = thumb;   // (a photo you took stays the cover)
@@ -8141,7 +8149,7 @@ function render(ctx) {
     if (!keepPage || !menuMesh.visible) placeMenu();
     drawMenu(); drawMenuHtml(); menu.shownHtml = null; refreshPickables();
   }
-  function hideMenu() { menu.open = false; menu.kind = null; menuMesh.visible = false; menuHtml.style.display = 'none'; menu.shownHtml = null; }
+  function hideMenu() { menu.open = false; menu.kind = null; menuMesh.visible = false; menuHtml.style.display = 'none'; menu.shownHtml = null; el.classList.remove('hl-lobby-on'); }
   function placeMenu() {
     var h = headPose(), f = h.fwd.clone().setY(0); if (f.lengthSq() < 1e-6) f.set(0, 0, -1); f.normalize();
     menuMesh.position.copy(h.pos).addScaledVector(f, 1.6); menuMesh.position.y = Math.max(1.0, h.pos.y - 0.12);
@@ -8152,6 +8160,7 @@ function render(ctx) {
     menuMesh.visible = menu.open && inVr;
     var html = menu.open && !inVr;
     if (html !== menu.shownHtml) { menuHtml.style.display = html ? 'flex' : 'none'; menu.shownHtml = html; }
+    el.classList.toggle('hl-lobby-on', !!(html && menu.kind === 'lobby'));   // (the worlds page: nothing else of the view shows)
     if (menu.open && inVr && menu.placeIn > 0 && --menu.placeIn === 0) placeMenu();   // (once the headset's pose has come)
   }
   function menuImg(src) {
@@ -8202,6 +8211,8 @@ function render(ctx) {
     menuTex.needsUpdate = true;
   }
   function drawMenuHtml() {
+    if (menu.kind === 'lobby') { drawLobbyPage(); return; }   // (the lobby: a page of its own)
+    menuHtml.classList.remove('vr-lobby'); if (lobbyUi) lobbyUi.root = null;
     menuHtml.innerHTML = '';
     var box = document.createElement('div'); box.className = 'vr-menu-box';
     var h = document.createElement('h2'); h.textContent = menu.title; box.appendChild(h);
@@ -8221,6 +8232,222 @@ function render(ctx) {
       list.appendChild(b);
     });
     box.appendChild(list); menuHtml.appendChild(box);
+  }
+  // ---- the lobby as a page (not in VR): a search box, filters, a sort, and the cards of all your worlds
+  var lobbyUi = { q: '', filter: 'all', sort: 'order', root: null, grid: null, count: null, chips: null, acts: null };
+  function lobbyStyle() {
+    if (lobbyStyle.done) return; lobbyStyle.done = true;   // (once per engine version: a new version replaces the former one's style)
+    var old0 = document.getElementById('holo-lobby-css'); if (old0 && old0.parentNode) old0.parentNode.removeChild(old0);
+    var st = document.createElement('style'); st.id = 'holo-lobby-css';
+    st.textContent = [
+      '.vr-menu.vr-lobby{inset:0;z-index:50;align-items:flex-start;justify-content:center;background:radial-gradient(ellipse at 50% -10%,#1d2740,#0a0d16 70%)}',
+      '.hl-lobby-on .vr-bar,.hl-lobby-on .vr-tr,.hl-lobby-on .vr-tab,.hl-lobby-on .vr-stat,.hl-lobby-on .hl-side{visibility:hidden !important}',
+      '.hl-page{width:100%;max-width:1240px;box-sizing:border-box;margin:0 auto;padding:28px 32px 40px;color:#e8ebf2;font:14px Inter,system-ui,sans-serif}',
+      '.hl-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}.hl-acts{display:flex;gap:10px}',
+      '.hl-top h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.01em}.hl-top .sub{color:#8f98ad;margin-top:4px}',
+      '.hl-btn{border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#2f4ae0;color:#fff}.hl-btn:hover{background:#3d58f0}',
+      '.hl-btn.ghost{background:#1d2335;color:#dfe5ff;border:1px solid #39415c}.hl-btn.ghost:hover{border-color:#4f68ff}',
+      '.hl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}.hl-chips{display:flex;flex-wrap:wrap;gap:8px}',
+      '.hl-search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#141927;border:1px solid #2c3450;border-radius:10px;padding:0 12px;color:#c9d1e3}.hl-search:focus-within{border-color:#4f68ff}',
+      '.hl-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e8ebf2;font:14px Inter,system-ui,sans-serif;padding:11px 0}.hl-search svg{flex:none;opacity:.6}',
+      '.hl-chip{border:1px solid #2c3450;background:#141927;color:#c9d1e3;border-radius:999px;padding:7px 14px;font:13px Inter,system-ui,sans-serif;cursor:pointer}.hl-chip:hover{border-color:#4f68ff}',
+      '.hl-chip.on{background:#2f4ae0;border-color:#2f4ae0;color:#fff}.hl-chip i{font-style:normal;opacity:.7;margin-left:6px}',
+      '.hl-sort{background:#141927;border:1px solid #2c3450;color:#c9d1e3;border-radius:10px;padding:9px 10px;font:13px Inter,system-ui,sans-serif;cursor:pointer}',
+      '.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}',
+      '.hl-card{position:relative;background:#151a28;border:1px solid #262e45;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}',
+      '.hl-card:hover,.hl-card:focus-visible{transform:translateY(-3px);border-color:#4f68ff;box-shadow:0 12px 30px rgba(0,0,0,.45);outline:0}',
+      '.hl-card .th{aspect-ratio:16/10;background:#222a40 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#7f93e8}',
+      '.hl-card .bd{padding:12px 14px 14px}.hl-card b{display:block;font-size:16px;margin-bottom:4px}.hl-card small{color:#8f98ad;font-size:12.5px}',
+      '.hl-card .tag{position:absolute;top:10px;left:10px;background:rgba(10,13,22,.82);color:#cfe0ff;border:1px solid #3b4b7a;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600}',
+      '.hl-card.new .th{background:#11151f;color:#9fb0ff;font-weight:400}.hl-card.new{border-style:dashed}',
+      '.hl-empty{color:#8f98ad;padding:40px 0;text-align:center;grid-column:1/-1}',
+      '.hl-card .sh{position:absolute;top:10px;right:10px;background:rgba(10,13,22,.82);color:#dfe5ff;border:1px solid #3b4b7a;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;opacity:.95;transition:opacity .15s,background .15s}',
+      '.hl-card:hover .sh,.hl-card:focus-visible .sh{opacity:1}.hl-card .sh:hover{border-color:#4f68ff;background:#2f4ae0;color:#fff}',
+      '.hl-card.off{cursor:default;opacity:.55}.hl-card.off:hover{transform:none;box-shadow:none;border-color:#262e45}',
+      '.hl-sec{margin:38px 0 14px;font-size:19px;font-weight:700}.hl-sec small{font-weight:400;color:#8f98ad;margin-left:10px;font-size:13px}',
+      '.hl-dlg{position:fixed;inset:0;z-index:60;background:rgba(5,7,12,.72);display:flex;align-items:flex-start;justify-content:center;padding-top:9vh}',
+      '.hl-dbox{width:min(580px,92vw);max-height:78vh;overflow:auto;box-sizing:border-box;background:#151a28;border:1px solid #2c3450;border-radius:14px;padding:20px 22px;color:#e8ebf2;font:14px Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}',
+      '.hl-dbox h3{margin:0 0 6px;font-size:18px}.hl-dbox p{margin:0 0 14px;color:#8f98ad;line-height:1.45}.hl-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+      '.hl-dbox input[type=text]{flex:1 1 240px;min-width:0;background:#0f1320;border:1px solid #2c3450;border-radius:9px;color:#e8ebf2;padding:10px 11px;font:14px Inter,system-ui,sans-serif;outline:0}.hl-dbox input[type=text]:focus{border-color:#4f68ff}',
+      '.hl-perm{display:inline-flex;gap:6px;align-items:center;color:#c9d1e3;font-size:13px;margin-right:14px;cursor:pointer}',
+      '.hl-sl{margin-top:14px;border-top:1px solid #262e45}.hl-si{padding:12px 0;border-bottom:1px solid #262e45}.hl-si b{display:block}.hl-si small{color:#8f98ad}',
+      '.hl-mini{border:1px solid #39415c;background:#1d2335;color:#dfe5ff;border-radius:8px;padding:5px 10px;font:12.5px Inter,system-ui,sans-serif;cursor:pointer}.hl-mini:hover{border-color:#4f68ff}.hl-mini.red{border-color:#7a3340;color:#ffc9d0}',
+      '.hl-err{color:#ff9aa8;min-height:18px;margin-top:8px;font-size:13px}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+  function drawLobbyPage() {
+    lobbyStyle(); menuHtml.classList.add('vr-lobby');
+    if (!xrOn()) { menuHtml.style.display = 'flex'; menu.shownHtml = true; el.classList.add('hl-lobby-on'); }   // (at once: not a frame of the 3D view before it, nor its bars and tabs)
+    try { chatBox.classList.add('hl-side'); ppl.classList.add('hl-side'); } catch (e) { }
+    var L = lobbyUi;
+    if (!L.root || L.root.parentNode !== menuHtml) {
+      menuHtml.innerHTML = '';
+      var pg = document.createElement('div'); pg.className = 'hl-page';
+      pg.innerHTML = '<div class="hl-top"><div><h1>Your worlds</h1><div class="sub"></div></div><div class="hl-acts"></div></div>' +
+        '<div class="hl-bar"><label class="hl-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+        '<input type="search" placeholder="Search your worlds" aria-label="Search your worlds"></label><div class="hl-chips"></div>' +
+        '<select class="hl-sort" aria-label="Sort the worlds"><option value="order">World order</option><option value="visited">Last visited first</option><option value="saved">Recently saved</option><option value="name">Name A\u2013Z</option><option value="objects">Most objects</option></select></div>' +
+        '<div class="hl-grid"></div><div class="hl-shared"></div>';
+      menuHtml.appendChild(pg);
+      ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { pg.addEventListener(t, function (e) { e.stopPropagation(); }); });
+      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.sub'); L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
+      var inp = pg.querySelector('input'); inp.value = L.q;
+      inp.oninput = function () { L.q = inp.value; lobbyGrid(); };
+      inp.onkeydown = function (e) { if (e.key === 'Enter') { var f = L.grid.querySelector('.hl-card:not(.new)'); if (f) f.click(); } else if (e.key === 'Escape') { inp.value = ''; L.q = ''; lobbyGrid(); } };
+      var so = pg.querySelector('select'); so.value = L.sort; so.onchange = function () { L.sort = so.value; lobbyGrid(); };
+    }
+    L.acts.innerHTML = '';
+    if (headset && !xrOn()) { var vb = document.createElement('button'); vb.className = 'hl-btn ghost'; vb.textContent = 'Enter VR'; vb.title = 'Headset found: pick or make a world in VR'; vb.onclick = function () { enterVr(); }; L.acts.appendChild(vb); }
+    var nb = document.createElement('button'); nb.className = 'hl-btn'; nb.textContent = '+ New world'; nb.title = 'Start from an empty floor'; nb.onclick = function () { newWorld(); }; L.acts.appendChild(nb);
+    lobbyGrid(); sharedLoad();
+  }
+  function lobbyGrid() {
+    var L = lobbyUi; if (!L.grid) return;
+    var all = worldsCache || [], q = L.q.trim().toLowerCase(), nBuilt = all.filter(function (w) { return w.count > 0; }).length;
+    L.count.textContent = all.length + (all.length === 1 ? ' world' : ' worlds') + ' \u00b7 pick one to explore, or start a new one';
+    L.chips.innerHTML = '';
+    [['all', 'All', all.length], ['built', 'With objects', nBuilt], ['empty', 'Empty', all.length - nBuilt]].forEach(function (c) {
+      var b = document.createElement('button'); b.className = 'hl-chip' + (L.filter === c[0] ? ' on' : ''); b.innerHTML = esc(c[1]) + '<i>' + c[2] + '</i>';
+      b.onclick = function () { L.filter = c[0]; lobbyGrid(); }; L.chips.appendChild(b);
+    });
+    var ws = all.filter(function (w) {
+      if (L.filter === 'built' && !(w.count > 0)) return false;
+      if (L.filter === 'empty' && w.count > 0) return false;
+      return !q || String(w.name).toLowerCase().indexOf(q) >= 0 || String(w.slug).toLowerCase().indexOf(q) >= 0;
+    });
+    var order = function (a, b) { return String(a.slug).localeCompare(String(b.slug), undefined, { numeric: true }); };
+    var by = {
+      order: order,
+      visited: function (a, b) { return (b.slug === saved.last) - (a.slug === saved.last) || order(a, b); },
+      saved: function (a, b) { return String(b.updated).localeCompare(String(a.updated)); },
+      name: function (a, b) { return String(a.name).localeCompare(String(b.name)); },
+      objects: function (a, b) { return (b.count || 0) - (a.count || 0) || order(a, b); }
+    };
+    ws = ws.slice().sort(by[L.sort] || order);
+    L.grid.innerHTML = '';
+    ws.forEach(function (w) {
+      var b = document.createElement('button'); b.className = 'hl-card'; b.title = 'Open ' + w.name;
+      var th = document.createElement('div'); th.className = 'th';
+      if (w.thumb) th.style.backgroundImage = 'url("' + w.thumb + '")'; else th.textContent = String(w.name || '?').charAt(0).toUpperCase();
+      b.appendChild(th);
+      if (w.slug === saved.last) { var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'Last visited'; b.appendChild(tg); }
+      if (canShare()) { var sh = document.createElement('span'); sh.className = 'sh'; sh.textContent = 'Share'; sh.title = 'Share ' + w.name + ' with other EsaSim users'; sh.onclick = function (ev) { ev.stopPropagation(); shareDialog(w); }; b.appendChild(sh); }
+      var bd = document.createElement('div'); bd.className = 'bd';
+      var t = document.createElement('b'); t.textContent = w.name; bd.appendChild(t);
+      var m = document.createElement('small'); m.textContent = w.count + ' object' + (w.count === 1 ? '' : 's') + (w.updated ? ' \u00b7 saved ' + ago(w.updated) : ''); bd.appendChild(m);
+      b.appendChild(bd); b.onclick = function () { openWorld(w.slug, w.name); }; L.grid.appendChild(b);
+    });
+    if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = all.length ? 'No worlds match ' + (q ? '\u201c' + L.q.trim() + '\u201d' : 'this filter') + '.' : 'No worlds yet: start a new one.'; L.grid.appendChild(e0); }
+    if (!q && L.filter === 'all') {
+      var nc = document.createElement('button'); nc.className = 'hl-card new'; nc.title = 'Start from an empty floor';
+      nc.innerHTML = '<div class="th">+</div><div class="bd"><b>New world</b><small>Start from an empty floor</small></div>';
+      nc.onclick = function () { newWorld(); }; L.grid.appendChild(nc);
+    }
+    sharedDraw();
+  }
+  // ---- shared worlds: one of your worlds shared with other EsaSim users (they keep it in their Holodeck and visit it at
+  // any time, also when you are not here; you choose what they may do, pause or stop it), and the worlds shared with you
+  function canShare() { return !GUEST && typeof ctx.shares === 'function'; }
+  function utcAgo(s) { return s ? ago(String(s).replace(' UTC', 'Z').replace(' ', 'T')) : ''; }
+  var sharedUi = { list: null, t: 0, busy: false };
+  function sharedLoad(force) {
+    if (GUEST || typeof ctx.shared !== 'function' || sharedUi.busy) return;
+    if (!force && sharedUi.list && Date.now() - sharedUi.t < 20000) { sharedDraw(); return; }
+    sharedUi.busy = true;
+    ctx.shared({ op: 'list' }).then(function (r) { sharedUi.busy = false; sharedUi.t = Date.now(); sharedUi.list = r.shares || []; sharedDraw(); },
+      function () { sharedUi.busy = false; sharedUi.t = Date.now(); sharedUi.list = sharedUi.list || []; sharedDraw(); });
+  }
+  function sharedDraw() {
+    var L = lobbyUi; if (!L.shared) return;
+    var list = sharedUi.list || [], q = L.q.trim().toLowerCase();
+    L.shared.innerHTML = '';
+    if (typeof ctx.shared !== 'function') return;
+    if (!list.length) {   // (always there, so people know where shared worlds arrive)
+      L.shared.innerHTML = '<div class="hl-sec">Shared with me<small>' + (sharedUi.list ? 'Nothing yet: when another EsaSim user shares a world with you, it appears here' : 'Loading\u2026') + '</small></div>';
+      return;
+    }
+    var ws = list.filter(function (s) { return !q || (String(s.world_name || s.world) + ' ' + String(s.owner || '')).toLowerCase().indexOf(q) >= 0; });
+    var h = document.createElement('div'); h.className = 'hl-sec';
+    h.innerHTML = 'Shared with me<small>' + list.length + (list.length === 1 ? ' world' : ' worlds') + ' other EsaSim users shared with you: visit them at any time</small>';
+    L.shared.appendChild(h);
+    var g = document.createElement('div'); g.className = 'hl-grid'; L.shared.appendChild(g);
+    ws.forEach(function (s) {
+      var off = s.status !== 'active', nm = s.world_name || s.world;
+      var b = document.createElement('button'); b.className = 'hl-card' + (off ? ' off' : '');
+      b.title = off ? 'Its owner has paused the access to this world for now' : 'Visit ' + nm + ' (opens in a new tab)';
+      var th = document.createElement('div'); th.className = 'th';
+      if (s.thumb) th.style.backgroundImage = 'url("' + s.thumb + '")'; else th.textContent = String(nm || '?').charAt(0).toUpperCase();
+      b.appendChild(th);
+      var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = off ? 'Paused by its owner' : 'Shared by ' + (s.owner || 'someone'); b.appendChild(tg);
+      var hd = document.createElement('span'); hd.className = 'sh'; hd.textContent = 'Hide'; hd.title = 'Take it off this list';
+      hd.onclick = function (ev) { ev.stopPropagation(); ctx.shared({ op: 'hide', id: s.id }).then(function (r) { sharedUi.list = r.shares || []; sharedDraw(); }, function (e) { note('Not hidden: ' + (e && e.message || e)); }); };
+      b.appendChild(hd);
+      var bd = document.createElement('div'); bd.className = 'bd';
+      var t = document.createElement('b'); t.textContent = nm; bd.appendChild(t);
+      var m = document.createElement('small');
+      m.textContent = [s.owner ? 'by ' + s.owner : '', s.objects != null ? s.objects + ' object' + (s.objects === 1 ? '' : 's') : '', s.updated ? 'saved ' + ago(s.updated) : ''].filter(Boolean).join(' \u00b7 ');
+      bd.appendChild(m); b.appendChild(bd);
+      b.onclick = function () {
+        if (off) { note('Its owner has paused the access to this world for now'); return; }
+        if (typeof ctx.openUrl === 'function') ctx.openUrl(s.url);
+        note('Opening ' + nm + ' in a new tab\u2026');
+      };
+      g.appendChild(b);
+    });
+    if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = 'No shared worlds match \u201c' + L.q.trim() + '\u201d.'; g.appendChild(e0); }
+  }
+  function permBoxes(p) {
+    return [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world']].map(function (k) {
+      return '<label class="hl-perm"><input type="checkbox" data-p="' + k[0] + '"' + (p[k[0]] ? ' checked' : '') + '>' + k[1] + '</label>';
+    }).join('');
+  }
+  var shareBox = null;
+  function shareDialog(w) {
+    if (!canShare()) return;
+    lobbyStyle();
+    if (!shareBox) {
+      shareBox = document.createElement('div'); shareBox.className = 'hl-dlg';
+      ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { shareBox.addEventListener(t, function (e) { e.stopPropagation(); }); });
+      shareBox.addEventListener('pointerdown', function (e) { if (e.target === shareBox) shareBox.style.display = 'none'; });
+      el.appendChild(shareBox);
+    }
+    var box = shareBox; box.style.display = 'flex';
+    box.innerHTML = '<div class="hl-dbox"><h3>Share \u201c' + esc(w.name) + '\u201d</h3>'
+      + '<p>The people you share it with find it under \u201cShared with me\u201d in their Holodeck and can visit it at any time, also when you are not here. They see only this world. You choose what they may do (with \u201cChange and save the world\u201d, what they move is kept when you are not there), and can pause or stop it whenever you like.</p>'
+      + '<div class="hl-row"><input type="text" placeholder="Their EsaSim email or name" aria-label="EsaSim user"><button class="hl-btn" data-a="add">Share</button></div>'
+      + '<div class="hl-row hl-np" style="margin-top:10px">' + permBoxes({ talk: true, chat: true, move: false }) + '</div>'
+      + '<div class="hl-err"></div><div class="hl-sl"><div class="hl-si"><small>Loading\u2026</small></div></div>'
+      + '<div class="hl-row" style="justify-content:flex-end;margin-top:14px"><button class="hl-btn ghost" data-a="done">Done</button></div></div>';
+    var inp = box.querySelector('input[type=text]'), err = box.querySelector('.hl-err'), sl = box.querySelector('.hl-sl');
+    function permsOf(root) { var p = {}; ['talk', 'chat', 'move', 'edit'].forEach(function (k) { var c = root.querySelector('[data-p=' + k + ']'); p[k] = !!(c && c.checked); }); return p; }
+    function call(o, ok) {
+      err.textContent = '';
+      return ctx.shares(Object.assign({ world: w.slug, world_name: w.name }, o)).then(function (r) { draw(r.shares || []); if (ok) ok(); }, function (e) { err.textContent = String(e && e.message || e); });
+    }
+    function draw(list) {
+      sl.innerHTML = list.length ? '' : '<div class="hl-si"><small>Not shared with anyone yet.</small></div>';
+      list.forEach(function (s) {
+        var it = document.createElement('div'); it.className = 'hl-si';
+        var paused = s.status === 'paused';
+        it.innerHTML = '<div class="hl-row" style="justify-content:space-between"><div><b>' + esc(s.user || s.email) + '</b><small>' + esc(s.email || '') + (paused ? ' \u00b7 paused' : '') + (s.visited ? ' \u00b7 last visit ' + esc(utcAgo(s.visited)) : ' \u00b7 not visited yet') + '</small></div>'
+          + '<div class="hl-row"><button class="hl-mini" data-a="pause">' + (paused ? 'Resume' : 'Pause') + '</button><button class="hl-mini red" data-a="stop">Stop sharing</button></div></div>'
+          + '<div class="hl-row" style="margin-top:8px">' + permBoxes(s.perms || {}) + '</div>';
+        it.querySelector('[data-a=pause]').onclick = function () { call({ op: 'set', id: s.id, status: paused ? 'active' : 'paused' }); };
+        it.querySelector('[data-a=stop]').onclick = function () { call({ op: 'set', id: s.id, status: 'closed' }, function () { note('Stopped sharing ' + w.name + ' with ' + (s.user || s.email)); }); };
+        Array.prototype.forEach.call(it.querySelectorAll('input[type=checkbox]'), function (c) { c.onchange = function () { call({ op: 'set', id: s.id, perms: permsOf(it) }); }; });
+        sl.appendChild(it);
+      });
+    }
+    var add = box.querySelector('[data-a=add]');
+    add.onclick = function () {
+      var u = inp.value.trim(); if (!u) { inp.focus(); return; }
+      call({ op: 'add', user: u, perms: permsOf(box.querySelector('.hl-np')) }, function () { inp.value = ''; note('Shared ' + w.name + ' with ' + u); });
+    };
+    inp.onkeydown = function (e) { if (e.key === 'Enter') add.click(); else if (e.key === 'Escape') box.style.display = 'none'; };
+    box.querySelector('[data-a=done]').onclick = function () { box.style.display = 'none'; };
+    call({ op: 'list' });
+    setTimeout(function () { try { inp.focus(); } catch (e) { } }, 30);
   }
   function rectAt(rects, x, y) { for (var i = 0; i < rects.length; i++) { var r = rects[i]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r; } return null; }
   function menuHover(hit) {
@@ -9079,6 +9306,10 @@ function render(ctx) {
       if (!GUEST && d.t === 'diag') { d.from = (e.from || ''); d.at = new Date().toISOString(); try { ctx.assets.put('holodeck/guest-diag.json', JSON.stringify(d, null, 1)); } catch (er) { }
         try { var hd = { at: d.at, ua: navigator.userAgent, gpu: (function () { var gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; })(), maxTex: renderer.capabilities.maxTextures, exposure: renderer.toneMappingExposure, tests: lightTests(wallMaterial()) }; ctx.assets.put('holodeck/host-diag.json', JSON.stringify(hd, null, 1)); } catch (er) { }
         return; }
+      if (SHARE && d.t === 'chat' && d.text) {        // (visitors of a shared world, without its owner here: they chat among themselves; with the owner, the owner's copy wins)
+        if (!hostPeer()) { var cpv = room.peers[e.from]; chat.log = chat.log.concat([{ who: 'guest', from: (cpv && cpv.pname) || 'A visitor', text: String(d.text).slice(0, 400) }]).slice(-200); chatDraw(); }
+        return;
+      }
       if (!GUEST && d.t === 'chat' && d.text) { var cpa = room.peers[e.from]; var cm = { who: 'guest', from: (cpa && cpa.pname) || 'A guest', text: String(d.text).slice(0, 400) }; chatAdd(cm); chatTabsDraw(); return; }
       if (!GUEST && d.t === 'release') {           // a guest let go: thrown with their hand's speed
         var o = objects[d.id]; if (!o || o.held.length) return;
@@ -9093,6 +9324,7 @@ function render(ctx) {
   function guestReleased(o, vel) {
     if (!GUEST) return;
     roomEvent({ t: 'release', id: o.id, x: arr7(o.root.position, o.root.quaternion), v: r3(vel.v), w: r3(vel.w) });
+    if (shareEdits()) { markDirty(); shareSaveSoon(); }   // (the owner is not here: this visitor's page keeps the change)
   }
   // a guest link to this world (24 hours; it works while you are in the world)
   var INVITE_FILE = 'holodeck/invite.json';
@@ -9496,6 +9728,7 @@ function render(ctx) {
     }
     if (GUEST) {
       if (!room.on || !world) { note('Join a world first: the chat is with the people in it'); return; }
+      if (SHARE && !SHARE.perms.chat) { shareNo('chat'); return; }
       chatIn.value = ''; roomEvent({ t: 'chat', text: t.slice(0, 400) });
       chat.log = chat.log.concat([{ who: 'guest', from: (GUEST.name || 'You'), text: t.slice(0, 400) }]); chatDraw(); return;   // (shown now; the host's copy replaces it)
     }
@@ -9944,7 +10177,8 @@ function render(ctx) {
     try { flare(now, dt); } catch (e) { }
     try { halos.tick(now); } catch (e) { }
     var pt2 = performance.now(), gq = null; try { gq = profGpuBegin(); } catch (e) { }
-    if (bloomConf && !xrOn() && !(whiteOut && whiteOut.sph.visible && whiteOut.sph.material.opacity > 0.3)) { try { bloom.render(scene, viewCam()); } catch (e) { bloomConf = null; note('Bloom: ' + (e.message || e)); renderer.setRenderTarget(null); renderer.render(scene, viewCam()); } }
+    if (menu.open && menu.kind === 'lobby' && !xrOn()) { }   // (the worlds page covers it all: nothing drawn behind it)
+    else if (bloomConf && !xrOn() && !(whiteOut && whiteOut.sph.visible && whiteOut.sph.material.opacity > 0.3)) { try { bloom.render(scene, viewCam()); } catch (e) { bloomConf = null; note('Bloom: ' + (e.message || e)); renderer.setRenderTarget(null); renderer.render(scene, viewCam()); } }
     else renderer.render(scene, viewCam());
     try { afterDraw(); } catch (e) { }
     try { profGpuEnd(gq); } catch (e) { }
@@ -10024,18 +10258,7 @@ function render(ctx) {
     rig.position.set(hw.rig[0], 0, hw.rig[1]); rig.rotation.y = hw.rig[2]; look.yaw = hw.look[0]; look.pitch = hw.look[1];
     if (hw.dirty) { dirty = true; updateWorldUi(); }
     if (hw.view && hw.view !== viewMode && !xrOn()) toggleView();
-  } else if (saved.here) {                       // the page was reloaded: back in the world you were in, where you stood
-    openWorld(saved.here, saved.here); checkControl();
-    later(function () { if (world && world.slug === saved.here && !sceneAssetId) { note('That world is not there any more'); enterLobby(); } }, 10000);   // (its file is gone)
-  } else {                                       // the first time: straight into the first world (The Desert Apples)
-    openWorld(START_WORLD, 'The Desert Apples'); checkControl();
-    var startChk = function () {                 // (the lobby only if the project's files are listed and the first world is not among them)
-      if (!alive || !world || world.slug !== START_WORLD || sceneAssetId) return;
-      if (worldAssets().length && !ctx.assets.find('worlds/' + START_WORLD + '/scene.json')) { enterLobby(); return; }
-      later(startChk, 1000);
-    };
-    later(startChk, 1000);
-  }
+  } else { enterLobby(); checkControl(); }        // (the host starts at the cards of the worlds)
   // where you stand is kept every few seconds (and as the page goes), so a reload puts you back there
   var lastRigKey = '';
   every(function () { if (!world || GUEST) return; var k = [rig.position.x.toFixed(1), rig.position.z.toFixed(1), (rig.rotation.y + look.yaw).toFixed(2)].join(','); if (k !== lastRigKey) { lastRigKey = k; saveSoon(); } }, 3000);

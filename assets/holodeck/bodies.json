@@ -1,71 +1,116 @@
 {
- "avatars/cy_for_mixamo.fbx": {
-  "at": "2026-12-28T04:59:59.731Z",
-  "fbx": true,
+ "avatars/eidos.glb": {
+  "at": "2026-12-28T06:38:50.573Z",
+  "fbx": false,
   "what": "loaded",
   "meshes": [
    {
-    "name": "part5",
-    "verts": 51489,
+    "name": "x_Object_7",
+    "verts": 479,
     "uv": true,
-    "mat": "MeshPhongMaterial",
-    "map": true,
+    "mat": "MeshPhysicalMaterial",
+    "map": false,
     "mapImg": false,
     "color": "ffffff"
    },
    {
-    "name": "part1",
-    "verts": 47781,
+    "name": "x_Object_9",
+    "verts": 158,
     "uv": true,
-    "mat": "MeshPhongMaterial",
-    "map": true,
+    "mat": "MeshPhysicalMaterial",
+    "map": false,
     "mapImg": false,
+    "color": "e7e7e7"
+   },
+   {
+    "name": "x_Object_11",
+    "verts": 28,
+    "uv": false,
+    "mat": "MeshStandardMaterial",
+    "map": false,
+    "mapImg": false,
+    "color": "d1d1d1"
+   },
+   {
+    "name": "x_Object_13",
+    "verts": 250,
+    "uv": true,
+    "mat": "MeshStandardMaterial",
+    "map": true,
+    "mapImg": true,
     "color": "ffffff"
    },
    {
-    "name": "part2",
-    "verts": 47577,
-    "uv": true,
-    "mat": "MeshPhongMaterial",
-    "map": true,
+    "name": "x_Object_15",
+    "verts": 33,
+    "uv": false,
+    "mat": "MeshStandardMaterial",
+    "map": false,
     "mapImg": false,
+    "color": "bebebe"
+   },
+   {
+    "name": "x_Object_17",
+    "verts": 22802,
+    "uv": true,
+    "mat": "MeshStandardMaterial",
+    "map": true,
+    "mapImg": true,
     "color": "ffffff"
    },
    {
-    "name": "part3",
-    "verts": 49791,
+    "name": "x_Object_19",
+    "verts": 8517,
     "uv": true,
-    "mat": "MeshPhongMaterial",
+    "mat": "MeshPhysicalMaterial",
     "map": true,
-    "mapImg": false,
+    "mapImg": true,
     "color": "ffffff"
    },
    {
-    "name": "part4",
-    "verts": 49389,
+    "name": "x_Object_21",
+    "verts": 124,
     "uv": true,
-    "mat": "MeshPhongMaterial",
+    "mat": "MeshStandardMaterial",
     "map": true,
-    "mapImg": false,
+    "mapImg": true,
     "color": "ffffff"
    },
    {
-    "name": "part6",
-    "verts": 3504,
+    "name": "x_Object_23",
+    "verts": 4306,
     "uv": true,
-    "mat": "MeshPhongMaterial",
+    "mat": "MeshPhysicalMaterial",
     "map": true,
-    "mapImg": false,
+    "mapImg": true,
     "color": "ffffff"
    },
    {
-    "name": "part0",
-    "verts": 48576,
+    "name": "x_Object_25",
+    "verts": 597,
     "uv": true,
-    "mat": "MeshPhongMaterial",
+    "mat": "MeshStandardMaterial",
     "map": true,
-    "mapImg": false,
+    "mapImg": true,
+    "color": "431d00"
+   },
+   {
+    "name": "x_Object_27",
+    "verts": 741,
+    "uv": true,
+    "mat": "MeshStandardMaterial",
+    "map": true,
+    "mapImg": true,
     "color": "ffffff"
+   },
+   {
+    "name": "x_Object_29",
+    "verts": 4259,
+    "uv": true,
+    "mat": "MeshStandardMaterial",
+    "map": false,
+    "mapImg": false,
+    "color": "686868"
    }
   ]
  }

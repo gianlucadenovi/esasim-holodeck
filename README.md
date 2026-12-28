@@ -16,18 +16,18 @@
 
 ## Overview
 
-The Holodeck is one engine (the view block **Holodeck VR world**, `ws-holodeck-vr-world`) and any number of worlds. You open the flow's **View**, choose your body, and walk in. Your AI Assistant is there with you: drop a pin, tell it what to build, and the model appears a few seconds later. When the world is ready, send an invite link and your friends join you to explore it. Everyone in the room sees everyone else, hears them, and sees the world change live: a file changed in the project's assets reaches every page within seconds, with no reload.
+The Holodeck is one engine (the view block **Holodeck VR world**, `ws-holodeck-vr-world`) and any number of worlds. You open the flow's **View**, pick a world from the cards of your worlds, and walk in. Your AI Assistant is there with you: drop a pin, tell it what to build, and the model appears a few seconds later. When the world is ready, send an invite link and your friends join you to explore it. Everyone in the room sees everyone else, hears them, and sees the world change live: a file changed in the project's assets reaches every page within seconds, with no reload.
 
 | World | What it is |
 |---|---|
-| **world-1 · The Desert Apples** | A Moorish hall in the desert at sunset, with a fountain, a chandelier and an apple garden. Every visit starts here. A portal leads to the caves. |
+| **world-1 · The Desert Apples** | A Moorish hall in the desert at sunset, with a fountain, a chandelier and an apple garden. A portal leads to the caves. |
 | **world-2 · The caves** | A cave lit by 20 torches, with wet rock, dripping water and echoes. Portals lead back, and on to the empty world. |
 | **world-3 · Empty world** | A black, open space, ready for whatever you build next. A portal leads back to the caves. |
 
 What it shows:
 
 - **Building with your AI Assistant.** Drop a pin, say *"an arch 3 m tall at P1"*, and the model appears a few seconds later. You can grab, scale and throw it, and physics runs on the graphics card.
-- **Exploring with friends.** Guests join from an invite link, without an account. They choose their own body, follow you from world to world, talk over their microphone and write in the chat.
+- **Exploring with friends.** Guests join from an invite link, without an account. They choose their body when they arrive, follow you from world to world, talk over their microphone and write in the chat.
 - **An assistant in the room.** The AI Assistant follows you from world to world in its own body and voice, sees where you are and what you point at, and answers in the chat and out loud.
 
 ## Flows
@@ -50,7 +50,7 @@ What it shows:
 
 1. Under **Compute**, check that a worker is available for the World host.
 2. Open **Holodeck** and switch to **View**.
-3. Choose your body (arrows, then **Enter**). You arrive in The Desert Apples; the globe button (top right) lists the worlds and starts new ones. With a headset, press **Enter VR**.
+3. The first time, choose your body (arrows, then **Enter**); after that the Holodeck remembers it (change it any time under **Settings › Your body**). Then pick a world from the cards of your worlds, or start a new one; the globe button (top right) brings the cards back from any world. With a headset, press **Enter VR**.
 4. Press **Start session** (or the wrist panel's button in VR). The AI Assistant can then see where you are, look and point.
 5. To build, drop a pin and tell the AI Assistant what to make there, in the chat's **AI Assistant** tab.
 6. To invite friends, open the **People** panel (left edge) and press **Invite guest**. The guest opens the link, picks a name and a body, and appears next to you.
@@ -80,7 +80,7 @@ What it shows:
 
 **Editor mode** (G) flies you through walls; **player mode** walks. The AI Assistant walks with motion-captured steps, foot by foot, on the floor and on stairs.
 
-**Bodies** (`avatars/`). Everyone chooses a body when the page opens, and changes it later under **Settings › Your body**. Skeletons are matched to Mixamo's bone names: Mixamo, Character Creator and plainly named rigs all work. `avatars/avatars.json` gives each body its name, credit, materials and style of motion.
+**Bodies** (`avatars/`). You choose your body the first time you come in, and the Holodeck keeps it for the next times; change it under **Settings › Your body**. Guests choose theirs each time they join. Skeletons are matched to Mixamo's bone names: Mixamo, Character Creator and plainly named rigs all work. `avatars/avatars.json` gives each body its name, credit, materials and style of motion.
 
 **The AI Assistant.** Each world's `worlds/<world>/claude.json` describes it there:
 
@@ -121,7 +121,7 @@ A black, open space with a floor to stand on and a portal back to the caves: a b
 
 ## What you get
 
-- **On the View page:** the Holodeck itself, the list of worlds (each with a picture), and your guests' links.
+- **On the View page:** the Holodeck itself, the cards of your worlds (each with a picture), and your guests' links.
 - **In the assets:** saved worlds (`worlds/`) and the session's files in `holodeck/` (chat, photos and looks for the AI Assistant).
 
 ## Credits and licences
@@ -174,12 +174,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [Holodeck](blueprints/holodeck.json) · 2 blocks · version 4
+- [Holodeck](blueprints/holodeck.json) · 2 blocks · version 12
 
 ### Workspace blocks it uses
 
 - [Holodeck world host](blocks/ws-holodeck-world-host) · version 2
-- [Holodeck VR world](blocks/ws-holodeck-vr-world) · version 5
+- [Holodeck VR world](blocks/ws-holodeck-vr-world) · version 13
 
 ### Assets
 
