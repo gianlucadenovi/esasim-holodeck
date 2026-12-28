@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-28T07:54:36.034Z",
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002488) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "maxTex": 16,
+ "exposure": 1,
+ "tests": {
+  "you": {
+   "all": 36.7,
+   "noSun": 23.9,
+   "noLamps": 36.6,
+   "noFill": 24.8
+  },
+  "hall": {
+   "all": 149.3,
+   "noSun": 143.2,
+   "noLamps": 149.1,
+   "noFill": 143.8
+  },
+  "out": {
+   "all": 22.4,
+   "noSun": 14.2,
+   "noLamps": 22.4,
+   "noFill": 14.8
+  },
+  "panel": {
+   "plain": 141,
+   "plainNoSun": 58,
+   "wall": 30.7,
+   "wallNoBump": 29.6,
+   "wallNoMaps": 29.6,
+   "wallMat": {
+    "normalMap": true,
+    "rough": 1,
+    "metal": 1,
+    "side": 2,
+    "env": false
+   }
+  },
+  "sun": {
+   "i": 1,
+   "dir": [
+    0.465,
+    0.814,
+    0.349
+   ],
+   "color": "ffffff",
+   "pos": [
+    0.149,
+    36.618,
+    23.926
+   ],
+   "target": [
+    -20.776,
+    0,
+    8.233
+   ]
+  },
+  "lamps": 2
+ }
+}

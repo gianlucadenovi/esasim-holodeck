@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 21 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 22 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -5283,6 +5283,7 @@ function render(ctx) {
   function maybePicker() {
     if (picker.shown) return;
     var l = avatarFiles(); if (!l.length) return;
+    if (SHARE && GUEST.avatar && l.indexOf(GUEST.avatar) >= 0) { myAvatar = GUEST.avatar; picker.shown = true; splashEnd(); return; }   // (visiting a world shared with you: in your own body)
     if (!GUEST && myAvatar && l.indexOf(myAvatar) >= 0) { picker.shown = true; splashEnd(); return; }   // (the host chose a body before: that one, no picker (Settings › Your body changes it); guests always choose)
     picker.shown = true; showPicker(l);
   }
@@ -7533,6 +7534,7 @@ function render(ctx) {
     try { ctx.run({}).then(function () { done('Session starting: a worker is being found'); }, function (e) { done('Session: ' + (e && e.message || e)); }); } catch (e) { done('Session: ' + e.message); }
   }
   var saveBtn = button('Save world', 'Save this world as it is now (objects, pins, director, where you stand)', function () { saveWorld(); });
+  if (SHARE && GUEST.inPlace && typeof ctx.leaveVisit === 'function') button('\u2190 My Holodeck', 'Leave ' + (SHARE.name || 'this world') + ' and go back to your own worlds', function () { ctx.leaveVisit(); });   // (a world shared with you: back to your own)
   var worldsBtn = icoBtn(ICON.globe, 'Worlds: back to the lobby, to pick another world or make a new one', 1, function () { leaveWorld(); });
   var viewBtn = button('First person', 'Switch the page between the third-person camera and your own first-person view (V)', function () { toggleView(); });
   viewBtn.classList.add('on');
@@ -7798,7 +7800,7 @@ function render(ctx) {
     // its buttons: pointed at with the other hand's ray and the trigger
     var sess = sessionActive() ? ['Session live', function () { note('The session is live: ' + presenterName() + ' sees where you are'); }] : [sessionStarting ? 'Starting…' : 'Start session', startSession];
     var snd = [soundsOn ? 'Sound on' : 'Sound off', toggleSounds], mic = [micOn ? 'Mic on' : 'Mic off', toggleMic];
-    var rows = GUEST ? [[snd, mic, ['Exit VR', function () { enterVr(); }]]] : world
+    var rows = GUEST ? [[snd, mic].concat(SHARE && GUEST.inPlace && typeof ctx.leaveVisit === 'function' ? [['My Holodeck', function () { ctx.leaveVisit(); }]] : []).concat([['Exit VR', function () { enterVr(); }]])] : world
       ? [[['Save', saveWorld], ['New world', newWorldAsk], ['Worlds', leaveWorld], snd], [sess, ['Photo', function () { takePhoto(); }], ['Invite', function () { invite(); }], mic, ['Exit VR', function () { enterVr(); }]]]
       : [[['New world', newWorld], ['Your worlds', function () { showLobbyMenu(); }], snd], [sess, mic, ['Exit VR', function () { enterVr(); }]]];
     wristRects = [];
@@ -8497,7 +8499,7 @@ function render(ctx) {
     ws.forEach(function (s) {
       var off = s.status !== 'active', nm = s.world_name || s.world;
       var b = document.createElement('button'); b.className = 'hl-card' + (off ? ' off' : '');
-      b.title = off ? 'Its owner has paused the access to this world for now' : 'Visit ' + nm + ' (opens in a new tab)';
+      b.title = off ? 'Its owner has paused the access to this world for now' : 'Visit ' + nm;
       var th = document.createElement('div'); th.className = 'th';
       if (s.thumb) th.style.backgroundImage = 'url("' + s.thumb + '")'; else th.textContent = String(nm || '?').charAt(0).toUpperCase();
       b.appendChild(th);
@@ -8518,6 +8520,9 @@ function render(ctx) {
       bd.appendChild(rg); b.appendChild(bd);
       b.onclick = function () {
         if (off) { note('Its owner has paused the access to this world for now'); return; }
+        if (typeof ctx.visit === 'function') {   // (there in place: this Holodeck goes into it, in EsaSim)
+          note('Going to ' + nm + '\u2026'); ctx.visit(s.id, { avatar: myAvatarFile() }).catch(function (e) { note(String(e && e.message || e)); }); return;
+        }
         if (typeof ctx.openUrl === 'function') ctx.openUrl(s.url);
         note('Opening ' + nm + ' in a new tab\u2026');
       };

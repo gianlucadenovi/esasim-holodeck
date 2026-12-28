@@ -1,0 +1,43 @@
+{
+ "at": "2026-12-28T07:57:11.794Z",
+ "me": "GDN",
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+ "vid": "afmxjxl8cl",
+ "mic": false,
+ "track": null,
+ "audio": "running",
+ "links": [
+  {
+   "with": "Gianluca De Novi",
+   "vid": "hak8d2rml6",
+   "state": "connected",
+   "ice": "connected",
+   "signaling": "stable",
+   "age": 157,
+   "dc": "open",
+   "pings": {
+    "sent": 51,
+    "got": 51,
+    "back": 51,
+    "rtt": 3
+   },
+   "sender": null,
+   "heard": true,
+   "level": 0,
+   "gotBytes": 266731,
+   "gotPackets": 7709,
+   "lost": 0,
+   "gotLevel": 0,
+   "sentBytes": 0,
+   "sentPackets": 0,
+   "path": "host/udp -> host",
+   "rttMs": 1,
+   "candidates": {
+    "mine host": 4,
+    "theirs host": 1,
+    "mine srflx": 2
+   }
+  }
+ ],
+ "from": "s5"
+}

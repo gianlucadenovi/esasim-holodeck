@@ -1,0 +1,133 @@
+{
+ "t": "diag",
+ "n": 4,
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+ "errs": [],
+ "world": "worlds/world-3/scene.json",
+ "light": {
+  "applied": "asset:worlds/world-3/lighting.json@1798434022",
+  "exposure": 1,
+  "sky": false,
+  "bg": "#000000",
+  "probe": false,
+  "probeRt": false,
+  "probeAge": null,
+  "probeMs": null,
+  "probeMats": 0
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x00002488) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "webgl2": true,
+ "maxTex": 16,
+ "maxFragUniforms": 1024,
+ "precision": "highp",
+ "floatLinear": true,
+ "halfLinear": false,
+ "colorFloat": true,
+ "info": {
+  "calls": 1,
+  "tris": 12,
+  "programs": 125,
+  "tex": 130
+ },
+ "bad": [],
+ "exposure": 1,
+ "hemi": 0.6,
+ "sun": 1,
+ "env": true,
+ "envI": 0.2,
+ "lights": 4,
+ "meshes": 91,
+ "cam": [
+  0,
+  2.213,
+  -0.801
+ ],
+ "view": "director",
+ "avg": [
+  32,
+  74,
+  92
+ ],
+ "shadow": {
+  "on": true,
+  "type": 2,
+  "map": true,
+  "size": 2048,
+  "castsun": true,
+  "canDim": true
+ },
+ "avgNoShadow": [
+  32,
+  74,
+  92
+ ],
+ "avgNoProbe": [
+  32,
+  74,
+  92
+ ],
+ "hit": {
+  "name": "",
+  "dist": 5.16,
+  "mat": "MeshStandardMaterial",
+  "color": "ffffff",
+  "map": true,
+  "env": true
+ },
+ "tests": {
+  "you": {
+   "all": 48.2,
+   "noSun": 29.3,
+   "noLamps": 37.2,
+   "noFill": 31.9
+  },
+  "hall": {
+   "all": 172.7,
+   "noSun": 167.5,
+   "noLamps": 172.5,
+   "noFill": 168.1
+  },
+  "out": {
+   "all": 23.5,
+   "noSun": 15.2,
+   "noLamps": 23.4,
+   "noFill": 15.9
+  },
+  "panel": {
+   "plain": 141,
+   "plainNoSun": 58,
+   "wall": 0,
+   "wallNoBump": 29.6,
+   "wallNoMaps": 29.6,
+   "wallMat": {
+    "normalMap": true,
+    "rough": 1,
+    "metal": 1,
+    "side": 2,
+    "env": false
+   }
+  },
+  "sun": {
+   "i": 1,
+   "dir": [
+    0.465,
+    0.814,
+    0.349
+   ],
+   "color": "ffffff",
+   "pos": [
+    20.925,
+    36.618,
+    13.493
+   ],
+   "target": [
+    0,
+    0,
+    -2.2
+   ]
+  },
+  "lamps": 2
+ },
+ "from": "s5",
+ "at": "2026-12-28T07:54:36.034Z"
+}

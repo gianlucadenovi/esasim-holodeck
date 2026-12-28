@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28T07:52:49.773Z",
+ "updated": "2026-12-28T08:04:00.112Z",
  "fps": 0,
  "frames": 1,
- "since": "2026-12-28T07:52:49.746Z",
+ "since": "2026-12-28T08:04:00.069Z",
  "prof": {
   "frames": 0,
   "update_ms": 0,
@@ -11,9 +11,9 @@
   "draw_gpu_ms": null,
   "calls": 0,
   "tris": 0,
-  "programs": 4,
-  "textures": 4,
-  "geometries": 10,
+  "programs": 2,
+  "textures": 1,
+  "geometries": 5,
   "canvas": [
    2039,
    1080
