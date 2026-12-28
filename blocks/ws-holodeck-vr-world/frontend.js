@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 18 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 21 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -8311,12 +8311,12 @@ function render(ctx) {
       // Holodeck, the search under it (both centred); then your worlds (filters, sort, New world) and the worlds shared with you
       pg.innerHTML = '<button class="hl-snd" type="button" aria-label="Sounds"></button><div class="hl-hero"><h1>Holodeck</h1><div class="hl-tag">Collaborative VR environment with AI</div><label class="hl-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
         '<input type="search" placeholder="Search worlds" aria-label="Search worlds"></label><div class="sub hl-ro" style="display:none"></div></div>' +
-        '<div class="hl-mine"><div class="hl-sech"><div class="hl-sec">Your worlds<small class="hl-cnt"></small></div><div class="hl-tools"><div class="hl-chips"></div>' +
+        '<div class="hl-mine"><div class="hl-sech"><div class="hl-sec"><span class="hl-mt">Your worlds</span><small class="hl-cnt"></small></div><div class="hl-tools"><div class="hl-chips"></div>' +
         '<select class="hl-sort" aria-label="Sort the worlds"><option value="order">World order</option><option value="visited">Last visited first</option><option value="saved">Recently saved</option><option value="name">Name A\u2013Z</option><option value="objects">Most objects</option></select><div class="hl-acts"></div></div></div>' +
-        '<div class="hl-grid"></div></div><div class="hl-shared"></div>';
+        '<div class="hl-grid"></div></div><div class="hl-own" style="display:none"></div><div class="hl-shared"></div>';
       menuHtml.appendChild(pg);
       ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { pg.addEventListener(t, function (e) { e.stopPropagation(); }); });
-      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.hl-cnt'); L.mine = pg.querySelector('.hl-mine'); L.ro = pg.querySelector('.hl-ro'); L.snd = pg.querySelector('.hl-snd');
+      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.hl-cnt'); L.mine = pg.querySelector('.hl-mine'); L.ro = pg.querySelector('.hl-ro'); L.snd = pg.querySelector('.hl-snd'); L.own = pg.querySelector('.hl-own');
       L.snd.onclick = function () { toggleSounds(); sndBtnDraw(); uiSound('click'); }; L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
       var inp = pg.querySelector('input'); inp.value = L.q;
       inp.oninput = function () { L.q = inp.value; lobbyGrid(); };
@@ -8325,11 +8325,11 @@ function render(ctx) {
     }
     // a read-only visitor (a demo of someone else's Holodeck): not their worlds to open, make or share; only the ones shared with them
     var ro = readOnly();
-    L.mine.style.display = ro ? 'none' : ''; L.ro.style.display = ro ? '' : 'none';
-    L.ro.textContent = ro ? 'You are looking at this Holodeck read-only: clone it into your workspace to build worlds of your own. The worlds other EsaSim users share with you are below.' : '';
+    L.ro.style.display = ro ? '' : 'none'; L.root.querySelector('.hl-mt').textContent = ro ? 'Demo worlds' : 'Your worlds';   // (read-only: its worlds, to explore; no new world, no sharing)
+    L.ro.textContent = ro ? 'A read-only Holodeck: explore its worlds. Press \u201cClone into my workspace\u201d at the top of the page to get your own, and build worlds with your AI Assistant.' : '';
     L.acts.innerHTML = '';
     if (headset && !xrOn()) { var vb = document.createElement('button'); vb.className = 'hl-btn ghost'; vb.textContent = 'Enter VR'; vb.title = 'Headset found: pick or make a world in VR'; vb.onclick = function () { enterVr(); }; L.acts.appendChild(vb); }
-    var nb = document.createElement('button'); nb.className = 'hl-btn'; nb.textContent = '+ New world'; nb.title = 'Start from an empty floor'; nb.onclick = function () { newWorld(); }; L.acts.appendChild(nb);
+    var nb = document.createElement('button'); nb.className = 'hl-btn'; nb.textContent = '+ New world'; nb.title = 'Start from an empty floor'; nb.onclick = function () { newWorld(); }; if (!ro) L.acts.appendChild(nb);
     sndBtnDraw(); lobbyGrid(); sharedLoad(); mySharesLoad();
   }
   // the worlds page's own sounds: a soft tick as the pointer comes over a world, a chime as you open one (made here,
@@ -8360,6 +8360,39 @@ function render(ctx) {
     b.title = soundsOn ? 'Sounds on: click to turn them off' : 'Sounds off: click to turn them on'; b.classList.toggle('off', !soundsOn);
   }
   function readOnly() { return !GUEST && ctx.editable === false; }
+  // someone else's Holodeck opened read-only (a demo): your own worlds are in your own Holodecks; here, their cards
+  var ownUi = { list: null, t: 0, busy: false };
+  function ownLoad(force) {
+    if (typeof ctx.shared !== 'function' || ownUi.busy || (!force && ownUi.list && Date.now() - ownUi.t < 30000)) { ownDraw(); return; }
+    ownUi.busy = true;
+    ctx.shared({ op: 'mine' }).then(function (r) { ownUi.busy = false; ownUi.t = Date.now(); ownUi.list = r.shares || []; ownDraw(); },
+      function () { ownUi.busy = false; ownUi.t = Date.now(); ownUi.list = ownUi.list || []; ownDraw(); });
+  }
+  function ownDraw() {
+    var L = lobbyUi; if (!L.own || !readOnly()) return;
+    var list = ownUi.list, q = L.q.trim().toLowerCase();
+    L.own.innerHTML = '<div class="hl-sec">Your worlds<small>' + (list ? (list.length ? list.length + (list.length === 1 ? ' world' : ' worlds') + ' in your own Holodeck: open one to go there' : 'in your own Holodeck') : 'Loading\u2026') + '</small></div>';
+    if (!list) return;
+    var g = document.createElement('div'); g.className = 'hl-grid'; L.own.appendChild(g);
+    list.filter(function (w) { return !q || (String(w.world_name) + ' ' + String(w.project)).toLowerCase().indexOf(q) >= 0; }).forEach(function (w) {
+      var b = document.createElement('button'); b.className = 'hl-card'; b.title = 'Open ' + w.world_name + ' in your Holodeck (' + w.project + ')';
+      var th = document.createElement('div'); th.className = 'th';
+      if (w.thumb) th.style.backgroundImage = 'url("' + w.thumb + '")'; else th.textContent = String(w.world_name || '?').charAt(0).toUpperCase();
+      b.appendChild(th);
+      var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = w.project; b.appendChild(tg);
+      var bd = document.createElement('div'); bd.className = 'bd';
+      var t = document.createElement('b'); t.textContent = w.world_name; bd.appendChild(t);
+      var m = document.createElement('small'); m.textContent = w.objects + ' object' + (w.objects === 1 ? '' : 's') + (w.updated ? ' \u00b7 saved ' + ago(w.updated) : ''); bd.appendChild(m);
+      b.appendChild(bd);
+      b.onclick = function () { if (typeof ctx.openUrl === 'function') ctx.openUrl(w.url); note('Opening your Holodeck\u2026'); };
+      uiSounds(b); g.appendChild(b);
+    });
+    if (!list.length) {   // (no Holodeck of their own yet: how to get one)
+      var nc = document.createElement('div'); nc.className = 'hl-card new'; nc.style.cursor = 'default';
+      nc.innerHTML = '<div class="th">+</div><div class="bd"><b>Your own Holodeck</b><small>Press \u201cClone into my workspace\u201d at the top of this page: you get a Holodeck of your own, where you build worlds with your AI Assistant. They show up here too.</small></div>';
+      g.appendChild(nc);
+    }
+  }
   function lobbyGrid() {
     var L = lobbyUi; if (!L.grid) return;
     var all = worldsCache || [], q = L.q.trim().toLowerCase(), nBuilt = all.filter(function (w) { return w.count > 0; }).length;
@@ -8398,12 +8431,12 @@ function render(ctx) {
       b.appendChild(bd); b.onclick = function () { openWorld(w.slug, w.name); }; uiSounds(b); L.grid.appendChild(b);
     });
     if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = all.length ? 'No worlds match ' + (q ? '\u201c' + L.q.trim() + '\u201d' : 'this filter') + '.' : (L.loading ? 'Loading your worlds\u2026' : 'No worlds yet: start a new one.'); L.grid.appendChild(e0); }
-    if (!q && L.filter === 'all') {
+    if (!q && L.filter === 'all' && !readOnly()) {
       var nc = document.createElement('button'); nc.className = 'hl-card new'; nc.title = 'Start from an empty floor';
       nc.innerHTML = '<div class="th">+</div><div class="bd"><b>New world</b><small>Start from an empty floor</small></div>';
       nc.onclick = function () { newWorld(); }; uiSounds(nc); L.grid.appendChild(nc);
     }
-    sharedDraw();
+    sharedDraw(); ownDraw();
   }
   // ---- shared worlds: one of your worlds shared with other EsaSim users (they keep it in their Holodeck and visit it at
   // any time, also when you are not here; you choose what they may do, pause or stop it), and the worlds shared with you
@@ -8413,7 +8446,8 @@ function render(ctx) {
     talk: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>',
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     move: '<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>',
-    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    assistant: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9.5 17h5"/>'
   };
   function svgIcon(k) { return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (SVG_ICON[k] || '') + '</svg>'; }
   // your worlds: who has access already (a line on each card)
@@ -8477,8 +8511,8 @@ function render(ctx) {
       m.textContent = [s.owner ? 'by ' + s.owner : '', s.objects != null ? s.objects + ' object' + (s.objects === 1 ? '' : 's') : '', s.updated ? 'saved ' + ago(s.updated) : ''].filter(Boolean).join(' \u00b7 ');
       bd.appendChild(m);
       var rg = document.createElement('div'); rg.className = 'hl-rights'; var pr = s.perms || {};
-      [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world']].forEach(function (k) {
-        var ok = !!pr[k[0]] || (k[0] === 'move' && !!pr.edit), sp = document.createElement('span'); sp.className = 'hl-right' + (ok ? '' : ' no');
+      [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world'], ['assistant', 'Bring your AI Assistant']].forEach(function (k) {
+        var ok = k[0] === 'assistant' ? pr.assistant !== false : !!pr[k[0]] || (k[0] === 'move' && !!pr.edit), sp = document.createElement('span'); sp.className = 'hl-right' + (ok ? '' : ' no');
         sp.innerHTML = svgIcon(k[0]); sp.title = k[1] + (ok ? ': allowed' : ': not allowed'); rg.appendChild(sp);
       });
       bd.appendChild(rg); b.appendChild(bd);
@@ -8492,7 +8526,7 @@ function render(ctx) {
     if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = 'No shared worlds match \u201c' + L.q.trim() + '\u201d.'; g.appendChild(e0); }
   }
   function permBoxes(p) {
-    return [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world']].map(function (k) {
+    return [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world'], ['assistant', 'Bring their AI Assistant']].map(function (k) {
       return '<label class="hl-perm"><input type="checkbox" data-p="' + k[0] + '"' + (p[k[0]] ? ' checked' : '') + '>' + k[1] + '</label>';
     }).join('');
   }
@@ -8510,11 +8544,11 @@ function render(ctx) {
     box.innerHTML = '<div class="hl-dbox"><h3>Share \u201c' + esc(w.name) + '\u201d</h3>'
       + '<p>The people you share it with find it under \u201cShared with me\u201d in their Holodeck and can visit it at any time, also when you are not here. They see only this world. You choose what they may do (with \u201cChange and save the world\u201d, what they move is kept when you are not there), and can pause or stop it whenever you like.</p>'
       + '<div class="hl-row"><input type="text" placeholder="Their EsaSim email or name" aria-label="EsaSim user"><button class="hl-btn" data-a="add">Share</button></div>'
-      + '<div class="hl-row hl-np" style="margin-top:10px">' + permBoxes({ talk: true, chat: true, move: false }) + '</div>'
+      + '<div class="hl-row hl-np" style="margin-top:10px">' + permBoxes({ talk: true, chat: true, move: false, assistant: true }) + '</div>'
       + '<div class="hl-err"></div><div class="hl-sl"><div class="hl-si"><small>Loading\u2026</small></div></div>'
       + '<div class="hl-row" style="justify-content:flex-end;margin-top:14px"><button class="hl-btn ghost" data-a="done">Done</button></div></div>';
     var inp = box.querySelector('input[type=text]'), err = box.querySelector('.hl-err'), sl = box.querySelector('.hl-sl');
-    function permsOf(root) { var p = {}; ['talk', 'chat', 'move', 'edit'].forEach(function (k) { var c = root.querySelector('[data-p=' + k + ']'); p[k] = !!(c && c.checked); }); return p; }
+    function permsOf(root) { var p = {}; ['talk', 'chat', 'move', 'edit', 'assistant'].forEach(function (k) { var c = root.querySelector('[data-p=' + k + ']'); p[k] = !!(c && c.checked); }); return p; }
     function call(o, ok) {
       err.textContent = '';
       return ctx.shares(Object.assign({ world: w.slug, world_name: w.name }, o)).then(function (r) { draw(r.shares || []); myShares.byWorld[w.slug] = r.shares || []; lobbyGrid(); if (ok) ok(); }, function (e) { err.textContent = String(e && e.message || e); });
@@ -8799,6 +8833,7 @@ function render(ctx) {
     if (!GUEST && Object.keys(stageShare).length) st.sg = stageShare;   /* (the world script's shared state) */
     if (camMode) st.fade = 0;   // (Camera mode: nobody sees you)
     if (REC) { st.fade = 0; st.mic = false; st.n = 'Recorder'; }
+    if (vaVisible()) st.va = vaState();   // (their own assistant, for the others: where it is, its name and body)
     if (!GUEST) {                                  // the host: where every object is (the guests' world follows it)
       st.objs = {};
       if (chat) {                                  // the chat (in full now and then, and for a few seconds after it changes) and Claude's voice switch
@@ -9341,15 +9376,74 @@ function render(ctx) {
         distance: p ? +p.distanceTo(me).toFixed(1) : null, flying: !!a.fly, body: a.av ? avatarLabel(a.av) : null, mic: !!a.mic };
     });
   }
+  // a visitor's own AI assistant (the owner lets them bring it, rights.assistant): the assistant connected to EsaSim as the
+  // visitor answers in worlds/<world>/visitors/<their id>/claude.json (its shared_worlds tool: what it says, where it
+  // stands, its name and body); this page draws it beside them for everyone, as "<their name>'s AI Assistant"; their chat
+  // with it is worlds/<world>/visitors/<their id>/chat.json, the "My AI Assistant" tab
+  function vaOn() { return !!(SHARE && SHARE.perms.assistant && SHARE.uid); }
+  function vaPath(f) { return 'worlds/' + SHARE.world + '/visitors/' + SHARE.uid + '/' + f; }
+  function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || 'Someone'; }
+  var va = { def: null, fileId: null, asking: false, pos: null, yaw: 0, spot: null, sayKey: null, loaded: false, t: 0 };
+  function vaName() { var d = va.def || {}; return firstName(GUEST && GUEST.name) + '\u2019s ' + (d.name ? String(d.name).slice(0, 30) : 'AI Assistant'); }
+  function vaBody() {
+    var l = avatarFiles(), d = va.def || {};
+    if (d.avatar && l.indexOf(d.avatar) >= 0) return d.avatar;
+    var mine = myAvatarFile(), others = l.filter(function (f) { return f !== mine; }); if (!others.length) others = l;
+    return others.length ? others[(SHARE.uid || 0) % others.length] : null;
+  }
+  function vaVisible() { return vaOn() && !!va.def && !va.def.hidden && !!world && !!va.pos; }
+  function vaState() { return { n: vaName(), h: arr7(new V3(va.pos.x, va.pos.y + 1.62, va.pos.z), new Q4().setFromEuler(new THREE.Euler(0, va.yaw, 0))), av: vaBody() }; }
+  function vaApply(d) {
+    var first = !va.def; va.def = d;
+    var key = d.say ? String(d.say) + '|' + String(d.t || '') : null;
+    if (key && key !== va.sayKey) {
+      va.sayKey = key;
+      if (!first || (d.t && Math.abs(Date.now() - Date.parse(d.t)) < 120000)) {   // (an old one, found on opening: not again)
+        chat.clog.push({ who: 'claude', from: vaName(), text: String(d.say).slice(0, 600), at: new Date().toISOString() }); chat.clog = chat.clog.slice(-200); chatSaveClaude();
+        if (chat.tab === 'claude') chatDraw(); chatPing();
+      }
+    }
+    if (first && !d.hidden) note(vaName() + ' is here with you');
+  }
+  every(function () {
+    if (!vaOn() || !world) return;
+    var a = ctx.assets.find(vaPath('claude.json'));   // (its file: read again when it changes)
+    if (a && a.id !== va.fileId && !va.asking) {
+      va.asking = true; var fid = a.id;
+      ctx.assets.json(a).then(function (d) { va.asking = false; va.fileId = fid; vaApply(d && typeof d === 'object' ? d : {}); }, function () { va.asking = false; va.fileId = fid; });
+    }
+    if (!va.loaded) { va.loaded = true; var c = ctx.assets.find(vaPath('chat.json')); if (c) ctx.assets.json(c).then(function (d) { if (d && Array.isArray(d.log)) { chat.clog = d.log.slice(-200).concat(chat.clog).slice(-200); chatDraw(); } }, function () { }); }
+    if (!va.def) return;
+    // where it stands: beside you (keeping its place until you are far off or too close), or where its file says
+    var now = performance.now(), dt = Math.min(0.5, (now - (va.t || now)) / 1000); va.t = now;
+    var hp = headPose(), f = hp.fwd.clone().setY(0); if (f.lengthSq() < 1e-6) f.set(0, 0, -1); f.normalize();
+    var feet = rig.position.y, me = new V3(hp.pos.x, feet, hp.pos.z), at = va.def.at;
+    if (Array.isArray(at) && at.length >= 2) va.spot = at.length >= 3 ? new V3(+at[0], +at[1], +at[2]) : new V3(+at[0], feet, +at[1]);
+    else {
+      var dU = va.spot ? Math.hypot(va.spot.x - me.x, va.spot.z - me.z) : 99;
+      if (!va.spot || dU > 3.2 || dU < 0.8 || Math.abs(va.spot.y - feet) > 1.2) va.spot = me.clone().add(new V3(-f.z, 0, f.x).multiplyScalar(1.2)).addScaledVector(f, 0.3);
+    }
+    if (!va.pos || va.pos.distanceTo(va.spot) > 20) va.pos = va.spot.clone();
+    var to = va.spot.clone().sub(va.pos), dist = to.length(), step = Math.min(dist, Math.max(1.2, dist * 1.5) * dt);
+    if (dist > 1e-3) va.pos.addScaledVector(to, step / dist);
+    var lk = Array.isArray(va.def.look) && va.def.look.length >= 3 ? new V3(+va.def.look[0], 0, +va.def.look[2]) : (dist > 0.15 ? va.spot : me);
+    var dx = lk.x - va.pos.x, dz = lk.z - va.pos.z;
+    if (dx * dx + dz * dz > 0.01) { var wy = Math.atan2(-dx, -dz), dd = Math.atan2(Math.sin(wy - va.yaw), Math.cos(wy - va.yaw)); va.yaw += dd * Math.min(1, dt * 5); }
+  }, 50);
+  function vaPeers(list) {   // (the visitors' own assistants: each a body of its own beside its person, this page's too)
+    var out = list.slice();
+    list.forEach(function (p) { var v = p.state && p.state.va; if (v && Array.isArray(v.h) && v.h.length >= 7) out.push({ id: p.id + '~a', name: String(v.n || 'AI Assistant').slice(0, 60), owner: false, asst: true, state: { h: v.h, av: v.av, fade: 1 } }); });
+    if (vaVisible()) { var s = vaState(); out.push({ id: 'me~a', name: s.n, owner: false, asst: true, state: { h: s.h, av: s.av, fade: 1 } }); }
+    return out;
+  }
   function applyRoom(r) {
     var now = performance.now(), seen = {};
-    (r.peers || []).forEach(function (p, idx) {
+    vaPeers(r.peers || []).forEach(function (p, idx) {
       var st = p.state || {}; seen[p.id] = true;
       var a = room.peers[p.id];
       if (!a) {
         a = room.peers[p.id] = makePeerAvatar(p, Object.keys(room.peers).length);
-        a.joinPending = (p.name || 'A guest') + (p.owner ? ' (the host) is here' : ' joined');   // (the chime and the note: once their body is drawn, see updateRoom)
-        sendEvent({ type: 'guest-joined', name: p.name, host: !!p.owner });
+        if (!p.asst) { a.joinPending = (p.name || 'A guest') + (p.owner ? ' (the host) is here' : ' joined'); sendEvent({ type: 'guest-joined', name: p.name, host: !!p.owner }); }   // (the chime and the note: once their body is drawn, see updateRoom; not for a visitor's assistant)
       }
       a.seen = now; a.pname = p.name || 'a guest'; a.powner = !!p.owner;
       if (Array.isArray(st.h) && st.h.length >= 7) { a.tp = v3(st.h, 0); a.tq.copy(q4(st.h, 3)); }
@@ -9739,9 +9833,9 @@ function render(ctx) {
   ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { chatBox.addEventListener(t, function (e) { e.stopPropagation(); }); });
   function chatTabsDraw() {
     chatTabs.innerHTML = '';
-    chatTabs.style.display = GUEST ? 'none' : 'flex';
+    chatTabs.style.display = GUEST && !vaOn() ? 'none' : 'flex';
     var tabs = [['all', 'Everyone']];
-    if (!GUEST) tabs.push(['claude', 'AI Assistant']);
+    if (!GUEST || vaOn()) tabs.push(['claude', GUEST ? 'My AI Assistant' : 'AI Assistant']);
     tabs.forEach(function (t) {
       var b = document.createElement('button'); b.className = 'vr-btn' + (chat.tab === t[0] ? ' on' : ''); b.textContent = t[1]; b.style.padding = '4px 10px'; b.style.fontSize = '12px';
       b.onclick = function () { chat.tab = t[0]; chatTabsDraw(); chatDraw(); chatIn.focus(); }; chatTabs.appendChild(b);
@@ -9758,13 +9852,13 @@ function render(ctx) {
     }
   }
   function chatDraw() {
-    var toClaude = chat.tab === 'claude' && !GUEST;
+    var toClaude = chat.tab === 'claude' && (!GUEST || vaOn());
     var list = toClaude ? chat.clog : chat.log;
     chatList.innerHTML = '';
-    if (!list.length) { var e0 = document.createElement('div'); e0.style.cssText = 'color:#7d869c;font-size:12px;line-height:1.4'; e0.textContent = toClaude ? 'Write to the AI Assistant here (only you see this). It reads it when you tell it to in your chat with it, and answers here, in the chat and out loud.' : 'No messages yet.'; chatList.appendChild(e0); }
+    if (!list.length) { var e0 = document.createElement('div'); e0.style.cssText = 'color:#7d869c;font-size:12px;line-height:1.4'; e0.textContent = toClaude && GUEST ? 'Write to your own AI assistant here (only you and it see this). In your chat with it, ask it to join you in this world: it finds it with its shared_worlds tool, comes to stand beside you, and answers here.' : toClaude ? 'Write to the AI Assistant here (only you see this). It reads it when you tell it to in your chat with it, and answers here, in the chat and out loud.' : 'No messages yet.'; chatList.appendChild(e0); }
     var prevFrom = null;
     list.slice(-100).forEach(function (m) {                // a bubble each: yours on the right, the others on the left with their name
-      var mine = GUEST ? (m.who === 'guest' && m.from === (GUEST.name || 'You')) : (m.who === 'host' || m.who === 'you');
+      var mine = GUEST && !toClaude ? (m.who === 'guest' && m.from === (GUEST.name || 'You')) : (m.who === 'host' || m.who === 'you');
       var isC = m.who === 'claude';
       var row = document.createElement('div'); row.style.cssText = 'display:flex;flex-direction:column;align-items:' + (mine ? 'flex-end' : 'flex-start');
       if (!mine && m.from !== prevFrom) { var nm = document.createElement('div'); nm.textContent = m.from || '?'; nm.style.cssText = 'font-size:11px;font-weight:600;margin:0 0 2px 8px;color:' + (isC ? '#e0896a' : '#9fd8a8'); row.appendChild(nm); }
@@ -9812,11 +9906,11 @@ function render(ctx) {
   }
   var chatSaveT = null;
   function chatSave() { if (GUEST) return; clearTimeout(chatSaveT); chatSaveT = setTimeout(function () { putQuiet('holodeck/chat.json', JSON.stringify({ n: chat.n, log: chat.log }, null, 1)); }, 1500); }
-  function chatSaveClaude() { putQuiet('holodeck/claude-chat.json', JSON.stringify({ log: chat.clog }, null, 1)); }
+  function chatSaveClaude() { putQuiet(vaOn() ? vaPath('chat.json') : 'holodeck/claude-chat.json', JSON.stringify({ log: chat.clog }, null, 1)); }
   function chatSendNow() {
     var t = chatIn.value.trim(); if (!t) return;
     chatEmo.style.display = 'none';
-    if (!GUEST && chat.tab === 'claude') {
+    if ((!GUEST || vaOn()) && chat.tab === 'claude') {
       chatIn.value = ''; chat.clog.push({ who: 'you', from: 'You', text: t.slice(0, 400), at: new Date().toISOString() }); chat.clog = chat.clog.slice(-200);
       chatSaveClaude(); chatDraw(); return;
     }

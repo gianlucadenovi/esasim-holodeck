@@ -8,7 +8,7 @@ An [EsaSim](https://esacode.com/) blueprint block: a view that draws in the brow
 
 | | |
 |---|---|
-| Block | `ws-holodeck-vr-world` · version 18 |
+| Block | `ws-holodeck-vr-world` · version 21 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 
