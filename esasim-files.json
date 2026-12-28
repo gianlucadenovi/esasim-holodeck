@@ -509,14 +509,14 @@
         {
             "path": "holodeck/anim.json",
             "size": 8727,
-            "sha256": "f85afa96626b7279dd16327389fda1d95aaa9977dfd83ecd3ffc55f3d728b98d",
+            "sha256": "8f43d4c2caa3bcf6a2bad13603f94eb54751ab001e5fc7ff4576fc81ecebca62",
             "zip": "assets/holodeck/anim.json",
             "in": "repo"
         },
         {
             "path": "holodeck/bodies.json",
             "size": 2124,
-            "sha256": "0d2d58f0640ff650ec348a58c33e7c1ca631f7e4294af025c9b300538e540a1b",
+            "sha256": "014f551a414b6b3d6e78f586bdc8c2f89057d11094b7921701fca49080cdf923",
             "zip": "assets/holodeck/bodies.json",
             "in": "repo"
         },
@@ -627,8 +627,8 @@
         },
         {
             "path": "holodeck/perf.json",
-            "size": 553,
-            "sha256": "5a7ed2e87ca7233a875a91f54fd8cf7c1b0d4f48b892cf3f6744706c203a94ea",
+            "size": 3167,
+            "sha256": "20ba5f0d232d9954bc21e5d57c43cbd3b1f1756dfcc5a0ccb7e46385816f2f13",
             "zip": "assets/holodeck/perf.json",
             "in": "repo"
         },
@@ -642,7 +642,7 @@
         {
             "path": "holodeck/voice.json",
             "size": 264,
-            "sha256": "c9abc07f88cf42d253bb2d7e4e26fefce458a5599e92108e3063d7b35ff635d9",
+            "sha256": "af3746536d2fa463f9fc8da1a10d2898cae7767d2b991880cef8fcb39a330ac1",
             "zip": "assets/holodeck/voice.json",
             "in": "repo"
         },
@@ -1452,5 +1452,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-28T06:42:13+00:00"
+    "saved": "2026-12-28T06:58:43+00:00"
 }

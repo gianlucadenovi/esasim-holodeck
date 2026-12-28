@@ -1,35 +1,108 @@
 {
- "updated": "2026-12-28T06:41:45.898Z",
- "fps": 0,
- "frames": 1,
- "since": "2026-12-28T06:41:45.841Z",
+ "updated": "2026-12-28T06:58:18.517Z",
+ "fps": 120,
+ "frames": 3445,
+ "since": "2026-12-28T06:57:48.491Z",
  "prof": {
-  "frames": 0,
-  "update_ms": 0,
+  "frames": 3444,
+  "update_ms": 0.76,
   "flare_ms": 0,
-  "draw_cpu_ms": 0,
-  "draw_gpu_ms": null,
-  "calls": 0,
-  "tris": 0,
-  "programs": 2,
-  "textures": 1,
-  "geometries": 5,
+  "draw_cpu_ms": 0.16,
+  "draw_gpu_ms": 4.88,
+  "calls": 2,
+  "tris": 619,
+  "programs": 57,
+  "textures": 67,
+  "geometries": 46,
   "canvas": [
-   2039,
-   1080
+   3958,
+   2096
   ],
-  "pixelRatio": 1,
+  "pixelRatio": 1.9414157812020423,
   "xr": false,
   "bloom": true,
   "view": "director",
   "engine": 301,
-  "parts_ms": {},
-  "renders": {},
+  "parts_ms": {
+   "you_walk_sit": 0.03,
+   "script": 0,
+   "feet": 0,
+   "hands": 0,
+   "director": 0.01,
+   "avatar": 0.53,
+   "assistant": 0.05,
+   "room": 0,
+   "steps": 0,
+   "before_sounds": 0,
+   "sounds": 0.02,
+   "sun": 0,
+   "physics": 0.07,
+   "probe_loading_diag": 0.01,
+   "mirror_bodies": 0.02,
+   "comms_menu": 0.01,
+   "director_portals_misc": 0.01
+  },
+  "renders": {
+   "view": {
+    "per_frame": 0.05,
+    "ms_each": 2.5,
+    "calls_each": 16,
+    "from": null
+   },
+   "other:OrthographicCamera": {
+    "per_frame": 0.51,
+    "ms_each": 0.01,
+    "calls_each": 1,
+    "from": {
+     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9552:111) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 2,
+     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9553:125) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 4,
+     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9555:149) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 3
+    }
+   },
+   "other:OrthographicCamera(screen)": {
+    "per_frame": 0.05,
+    "ms_each": 0.01,
+    "calls_each": 1,
+    "from": {
+     "at pass (runtime.js?v=20261217-voice1:853:18), <anonymous>:9545:151) < at Object.render (runtime.js?v=20261217-voice1:853:18), <anonymous>:9557:141) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10232:128) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
+    }
+   },
+   "other:PerspectiveCamera": {
+    "per_frame": 0.01,
+    "ms_each": 1.96,
+    "calls_each": 4,
+    "from": {
+     "at Tl.update (three.js:5:6688) < at updateMirrorBodies (runtime.js?v=20261217-voice1:853:18), <anonymous>:4331:17) < at loop (runtime.js?v=20261217-voice1:853:18), <anonymous>:10198:37) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 1
+    }
+   }
+  },
   "heavy": [],
   "lights": [
    "HemisphereLight",
    "DirectionalLight+shadow"
   ]
  },
- "stalls": []
+ "stalls": [
+  {
+   "t": "2026-12-28T06:57:50.452Z",
+   "ms": 352,
+   "xr": false,
+   "before": [
+    "body reflections 21ms",
+    "compiled 41 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T06:57:54.122Z",
+   "ms": 330,
+   "xr": false,
+   "before": []
+  },
+  {
+   "t": "2026-12-28T06:58:09.728Z",
+   "ms": 212,
+   "xr": false,
+   "before": []
+  }
+ ]
 }

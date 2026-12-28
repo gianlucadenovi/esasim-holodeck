@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Holodeck VR world (ws-holodeck-vr-world) · version 13 · view, JavaScript: function render(ctx)
+// Holodeck VR world (ws-holodeck-vr-world) · version 14 · view, JavaScript: function render(ctx)
 // Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-12-28
@@ -8272,7 +8272,13 @@ function render(ctx) {
       '.hl-perm{display:inline-flex;gap:6px;align-items:center;color:#c9d1e3;font-size:13px;margin-right:14px;cursor:pointer}',
       '.hl-sl{margin-top:14px;border-top:1px solid #262e45}.hl-si{padding:12px 0;border-bottom:1px solid #262e45}.hl-si b{display:block}.hl-si small{color:#8f98ad}',
       '.hl-mini{border:1px solid #39415c;background:#1d2335;color:#dfe5ff;border-radius:8px;padding:5px 10px;font:12.5px Inter,system-ui,sans-serif;cursor:pointer}.hl-mini:hover{border-color:#4f68ff}.hl-mini.red{border-color:#7a3340;color:#ffc9d0}',
-      '.hl-err{color:#ff9aa8;min-height:18px;margin-top:8px;font-size:13px}'
+      '.hl-err{color:#ff9aa8;min-height:18px;margin-top:8px;font-size:13px}',
+      '.hl-hero{text-align:center;margin:22px 0 34px}.hl-hero h1{margin:0 0 18px;font-size:40px;font-weight:800;letter-spacing:-.02em}',
+      '.hl-hero .hl-search{max-width:640px;margin:0 auto;padding:2px 14px;border-radius:12px}.hl-hero .hl-search input{font-size:15px;padding:12px 0}.hl-hero .sub{color:#8f98ad;margin-top:12px;font-size:13.5px}',
+      '.hl-sech{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.hl-sech .hl-sec{margin:0}.hl-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}',
+      '.hl-acc{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#9fb6ff}.hl-acc svg{flex:none}.hl-acc.paused{color:#8f98ad}',
+      '.hl-rights{display:flex;gap:6px;margin-top:9px}.hl-right{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#1f2a48;color:#cfe0ff;border:1px solid #33447a}',
+      '.hl-right.no{background:transparent;color:#4b5470;border-color:#262e45}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -8284,28 +8290,34 @@ function render(ctx) {
     if (!L.root || L.root.parentNode !== menuHtml) {
       menuHtml.innerHTML = '';
       var pg = document.createElement('div'); pg.className = 'hl-page';
-      pg.innerHTML = '<div class="hl-top"><div><h1>Your worlds</h1><div class="sub"></div></div><div class="hl-acts"></div></div>' +
-        '<div class="hl-bar"><label class="hl-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-        '<input type="search" placeholder="Search your worlds" aria-label="Search your worlds"></label><div class="hl-chips"></div>' +
-        '<select class="hl-sort" aria-label="Sort the worlds"><option value="order">World order</option><option value="visited">Last visited first</option><option value="saved">Recently saved</option><option value="name">Name A\u2013Z</option><option value="objects">Most objects</option></select></div>' +
-        '<div class="hl-grid"></div><div class="hl-shared"></div>';
+      // Holodeck, the search under it (both centred); then your worlds (filters, sort, New world) and the worlds shared with you
+      pg.innerHTML = '<div class="hl-hero"><h1>Holodeck</h1><label class="hl-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+        '<input type="search" placeholder="Search worlds" aria-label="Search worlds"></label><div class="sub hl-ro" style="display:none"></div></div>' +
+        '<div class="hl-mine"><div class="hl-sech"><div class="hl-sec">Your worlds<small class="hl-cnt"></small></div><div class="hl-tools"><div class="hl-chips"></div>' +
+        '<select class="hl-sort" aria-label="Sort the worlds"><option value="order">World order</option><option value="visited">Last visited first</option><option value="saved">Recently saved</option><option value="name">Name A\u2013Z</option><option value="objects">Most objects</option></select><div class="hl-acts"></div></div></div>' +
+        '<div class="hl-grid"></div></div><div class="hl-shared"></div>';
       menuHtml.appendChild(pg);
       ['pointerdown', 'wheel', 'keydown', 'keyup'].forEach(function (t) { pg.addEventListener(t, function (e) { e.stopPropagation(); }); });
-      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.sub'); L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
+      L.root = pg; L.grid = pg.querySelector('.hl-grid'); L.count = pg.querySelector('.hl-cnt'); L.mine = pg.querySelector('.hl-mine'); L.ro = pg.querySelector('.hl-ro'); L.chips = pg.querySelector('.hl-chips'); L.acts = pg.querySelector('.hl-acts'); L.shared = pg.querySelector('.hl-shared');
       var inp = pg.querySelector('input'); inp.value = L.q;
       inp.oninput = function () { L.q = inp.value; lobbyGrid(); };
-      inp.onkeydown = function (e) { if (e.key === 'Enter') { var f = L.grid.querySelector('.hl-card:not(.new)'); if (f) f.click(); } else if (e.key === 'Escape') { inp.value = ''; L.q = ''; lobbyGrid(); } };
+      inp.onkeydown = function (e) { if (e.key === 'Enter') { var f = L.root.querySelector('.hl-card:not(.new):not(.off)'); if (f) f.click(); } else if (e.key === 'Escape') { inp.value = ''; L.q = ''; lobbyGrid(); } };
       var so = pg.querySelector('select'); so.value = L.sort; so.onchange = function () { L.sort = so.value; lobbyGrid(); };
     }
+    // a read-only visitor (a demo of someone else's Holodeck): not their worlds to open, make or share; only the ones shared with them
+    var ro = readOnly();
+    L.mine.style.display = ro ? 'none' : ''; L.ro.style.display = ro ? '' : 'none';
+    L.ro.textContent = ro ? 'You are looking at this Holodeck read-only: clone it into your workspace to build worlds of your own. The worlds other EsaSim users share with you are below.' : '';
     L.acts.innerHTML = '';
     if (headset && !xrOn()) { var vb = document.createElement('button'); vb.className = 'hl-btn ghost'; vb.textContent = 'Enter VR'; vb.title = 'Headset found: pick or make a world in VR'; vb.onclick = function () { enterVr(); }; L.acts.appendChild(vb); }
     var nb = document.createElement('button'); nb.className = 'hl-btn'; nb.textContent = '+ New world'; nb.title = 'Start from an empty floor'; nb.onclick = function () { newWorld(); }; L.acts.appendChild(nb);
-    lobbyGrid(); sharedLoad();
+    lobbyGrid(); sharedLoad(); mySharesLoad();
   }
+  function readOnly() { return !GUEST && ctx.editable === false; }
   function lobbyGrid() {
     var L = lobbyUi; if (!L.grid) return;
     var all = worldsCache || [], q = L.q.trim().toLowerCase(), nBuilt = all.filter(function (w) { return w.count > 0; }).length;
-    L.count.textContent = all.length + (all.length === 1 ? ' world' : ' worlds') + ' \u00b7 pick one to explore, or start a new one';
+    L.count.textContent = all.length + (all.length === 1 ? ' world' : ' worlds');
     L.chips.innerHTML = '';
     [['all', 'All', all.length], ['built', 'With objects', nBuilt], ['empty', 'Empty', all.length - nBuilt]].forEach(function (c) {
       var b = document.createElement('button'); b.className = 'hl-chip' + (L.filter === c[0] ? ' on' : ''); b.innerHTML = esc(c[1]) + '<i>' + c[2] + '</i>';
@@ -8336,6 +8348,7 @@ function render(ctx) {
       var bd = document.createElement('div'); bd.className = 'bd';
       var t = document.createElement('b'); t.textContent = w.name; bd.appendChild(t);
       var m = document.createElement('small'); m.textContent = w.count + ' object' + (w.count === 1 ? '' : 's') + (w.updated ? ' \u00b7 saved ' + ago(w.updated) : ''); bd.appendChild(m);
+      accessLine(bd, myShares.byWorld[w.slug]);
       b.appendChild(bd); b.onclick = function () { openWorld(w.slug, w.name); }; L.grid.appendChild(b);
     });
     if (!ws.length) { var e0 = document.createElement('div'); e0.className = 'hl-empty'; e0.textContent = all.length ? 'No worlds match ' + (q ? '\u201c' + L.q.trim() + '\u201d' : 'this filter') + '.' : 'No worlds yet: start a new one.'; L.grid.appendChild(e0); }
@@ -8348,7 +8361,36 @@ function render(ctx) {
   }
   // ---- shared worlds: one of your worlds shared with other EsaSim users (they keep it in their Holodeck and visit it at
   // any time, also when you are not here; you choose what they may do, pause or stop it), and the worlds shared with you
-  function canShare() { return !GUEST && typeof ctx.shares === 'function'; }
+  function canShare() { return !GUEST && ctx.editable !== false && typeof ctx.shares === 'function'; }
+  var SVG_ICON = {
+    people: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    talk: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    move: '<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+  };
+  function svgIcon(k) { return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (SVG_ICON[k] || '') + '</svg>'; }
+  // your worlds: who has access already (a line on each card)
+  var myShares = { byWorld: {}, t: 0, busy: false };
+  function mySharesLoad(force) {
+    if (!canShare() || myShares.busy || (!force && Date.now() - myShares.t < 20000)) return;
+    myShares.busy = true;
+    ctx.shares({ op: 'list' }).then(function (r) {
+      myShares.busy = false; myShares.t = Date.now(); var by = {};
+      (r.shares || []).forEach(function (s) { (by[s.world] = by[s.world] || []).push(s); });
+      myShares.byWorld = by; lobbyGrid();
+    }, function () { myShares.busy = false; myShares.t = Date.now(); });
+  }
+  function accessLine(bd, list) {
+    list = (list || []).filter(function (s) { return s.status !== 'closed'; }); if (!list.length) return;
+    var on = list.filter(function (s) { return s.status === 'active'; }), nm = function (s) { return s.user || s.email || 'someone'; };
+    var d = document.createElement('div'); d.className = 'hl-acc' + (on.length ? '' : ' paused');
+    var who = on.length ? on : list, names = who.slice(0, 2).map(nm).join(', ') + (who.length > 2 ? ' +' + (who.length - 2) : '');
+    d.innerHTML = svgIcon('people') + '<span></span>';
+    d.lastChild.textContent = on.length ? 'Shared with ' + names : 'Sharing paused \u00b7 ' + names;
+    d.title = list.map(function (s) { return nm(s) + (s.status === 'paused' ? ' (paused)' : ''); }).join(', ');
+    bd.appendChild(d);
+  }
   function utcAgo(s) { return s ? ago(String(s).replace(' UTC', 'Z').replace(' ', 'T')) : ''; }
   var sharedUi = { list: null, t: 0, busy: false };
   function sharedLoad(force) {
@@ -8387,7 +8429,13 @@ function render(ctx) {
       var t = document.createElement('b'); t.textContent = nm; bd.appendChild(t);
       var m = document.createElement('small');
       m.textContent = [s.owner ? 'by ' + s.owner : '', s.objects != null ? s.objects + ' object' + (s.objects === 1 ? '' : 's') : '', s.updated ? 'saved ' + ago(s.updated) : ''].filter(Boolean).join(' \u00b7 ');
-      bd.appendChild(m); b.appendChild(bd);
+      bd.appendChild(m);
+      var rg = document.createElement('div'); rg.className = 'hl-rights'; var pr = s.perms || {};
+      [['talk', 'Talk (microphone)'], ['chat', 'Chat'], ['move', 'Move things'], ['edit', 'Change and save the world']].forEach(function (k) {
+        var ok = !!pr[k[0]] || (k[0] === 'move' && !!pr.edit), sp = document.createElement('span'); sp.className = 'hl-right' + (ok ? '' : ' no');
+        sp.innerHTML = svgIcon(k[0]); sp.title = k[1] + (ok ? ': allowed' : ': not allowed'); rg.appendChild(sp);
+      });
+      bd.appendChild(rg); b.appendChild(bd);
       b.onclick = function () {
         if (off) { note('Its owner has paused the access to this world for now'); return; }
         if (typeof ctx.openUrl === 'function') ctx.openUrl(s.url);
@@ -8423,7 +8471,7 @@ function render(ctx) {
     function permsOf(root) { var p = {}; ['talk', 'chat', 'move', 'edit'].forEach(function (k) { var c = root.querySelector('[data-p=' + k + ']'); p[k] = !!(c && c.checked); }); return p; }
     function call(o, ok) {
       err.textContent = '';
-      return ctx.shares(Object.assign({ world: w.slug, world_name: w.name }, o)).then(function (r) { draw(r.shares || []); if (ok) ok(); }, function (e) { err.textContent = String(e && e.message || e); });
+      return ctx.shares(Object.assign({ world: w.slug, world_name: w.name }, o)).then(function (r) { draw(r.shares || []); myShares.byWorld[w.slug] = r.shares || []; lobbyGrid(); if (ok) ok(); }, function (e) { err.textContent = String(e && e.message || e); });
     }
     function draw(list) {
       sl.innerHTML = list.length ? '' : '<div class="hl-si"><small>Not shared with anyone yet.</small></div>';
