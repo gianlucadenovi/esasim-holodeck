@@ -1,0 +1,1 @@
+{"kind":"esasim.parts/1","name":"Leaf sprig card","physics":{"static":true},"parts":[{"shape":"mesh","material":"apple-leaf-2","collide":false,"v":[-0.16,0,0.035,0,0,0,0.16,0,0.035,-0.16,0.36,0.035,0,0.36,0,0.16,0.36,0.035],"f":[0,1,4,0,4,3,1,2,5,1,5,4],"uv":[0,0,0.5,0,1,0,0,1,0.5,1,1,1]}]}

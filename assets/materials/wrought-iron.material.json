@@ -1,0 +1,1 @@
+{"kind":"esasim.material/1","id":"wrought-iron","name":"Old wrought iron, pitted and rust-stained","generator":"noise","params":{"a":"#1e1a18","b":"#5b3624","scale":10,"fine":0.8,"rough":0.8},"size":0.5,"resolution":256,"bump":2.5,"metalness":0.55,"roughness":0.78,"updated":"2026-12-13"}

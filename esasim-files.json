@@ -1,0 +1,1456 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": "esasim-files",
+    "datasets": [],
+    "assets": [
+        {
+            "path": "TTS/F1.json",
+            "size": 292046,
+            "sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2",
+            "zip": "assets/TTS/F1.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/F2.json",
+            "size": 292423,
+            "sha256": "7c722c6a72707b1a77f035d67f0d1351ba187738e06f7683e8c72b1df3477fc6",
+            "zip": "assets/TTS/F2.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/F3.json",
+            "size": 290794,
+            "sha256": "12f6ef2573baa2defa1128069cb59f203e3ab67c92af77b42df8a0e3a2f7c6ab",
+            "zip": "assets/TTS/F3.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/F4.json",
+            "size": 291808,
+            "sha256": "c2fa764c1225a76dfc3e2c73e8aa4f70d9ee48793860eb34c295fff01c2e032b",
+            "zip": "assets/TTS/F4.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/F5.json",
+            "size": 291479,
+            "sha256": "45966e73316415626cf41a7d1c6f3b4c70dbc1ba2bee5c1978ef0ce33244fc8d",
+            "zip": "assets/TTS/F5.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/M1.json",
+            "size": 291748,
+            "sha256": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b",
+            "zip": "assets/TTS/M1.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/M2.json",
+            "size": 292055,
+            "sha256": "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50",
+            "zip": "assets/TTS/M2.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/M3.json",
+            "size": 290198,
+            "sha256": "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b",
+            "zip": "assets/TTS/M3.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/M4.json",
+            "size": 291522,
+            "sha256": "ca8eefad4fcd989c9379032ff3e50738adc547eeb5e221b82593a6d7b3bac303",
+            "zip": "assets/TTS/M4.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/M5.json",
+            "size": 291469,
+            "sha256": "dd22b92740314321f8ae11c5e87f8dd60d060f15dd3a632b5adf77f471f77af2",
+            "zip": "assets/TTS/M5.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/duration_predictor.onnx",
+            "size": 3700147,
+            "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+            "zip": "assets/TTS/duration_predictor.onnx",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/text_encoder.onnx",
+            "size": 36416150,
+            "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+            "zip": "assets/TTS/text_encoder.onnx",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--TTS--text_encoder.onnx"
+        },
+        {
+            "path": "TTS/tts.json",
+            "size": 8253,
+            "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+            "zip": "assets/TTS/tts.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/unicode_indexer.json",
+            "size": 277676,
+            "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f",
+            "zip": "assets/TTS/unicode_indexer.json",
+            "in": "repo"
+        },
+        {
+            "path": "TTS/vector_estimator.onnx.part1",
+            "size": 99614720,
+            "sha256": "b95c58b0bf636ae1f689117f5e11e353ec614928cb9ac639332c04965a8eb4b9",
+            "zip": "assets/TTS/vector_estimator.onnx.part1",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--TTS--vector_estimator.onnx.part1"
+        },
+        {
+            "path": "TTS/vector_estimator.onnx.part2",
+            "size": 99614720,
+            "sha256": "6e98feee98eda47bc03c013911bd40ef51c51731740de609890db2f8d0c2d4b3",
+            "zip": "assets/TTS/vector_estimator.onnx.part2",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--TTS--vector_estimator.onnx.part2"
+        },
+        {
+            "path": "TTS/vector_estimator.onnx.part3",
+            "size": 57305341,
+            "sha256": "d7cd45cac414bf488ba317cd7da5225da33a9a24b2eb009ed921fd08eeafbc01",
+            "zip": "assets/TTS/vector_estimator.onnx.part3",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--TTS--vector_estimator.onnx.part3"
+        },
+        {
+            "path": "TTS/vocoder.onnx",
+            "size": 101424195,
+            "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba",
+            "zip": "assets/TTS/vocoder.onnx",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--TTS--vocoder.onnx"
+        },
+        {
+            "path": "animations/Ascending Stairs.fbx",
+            "size": 417008,
+            "sha256": "23f3ee63098b6332716e7658afa5b2bc85a6f7f61206f3fc2797e275691e2bec",
+            "zip": "assets/animations/Ascending Stairs.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Breathing Idle.fbx",
+            "size": 1107040,
+            "sha256": "0cb01bb4c923a2f2680336cff0d361be6a20d238b06d1cf9c1aa65ad906fce03",
+            "zip": "assets/animations/Breathing Idle.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Clapping.fbx",
+            "size": 317568,
+            "sha256": "a43fbee487e61caf62b8f7b18b690797644bf7dccf6ddbdcbe12a6b2e71b3cd9",
+            "zip": "assets/animations/Clapping.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Climbing.fbx",
+            "size": 494592,
+            "sha256": "c3e97103ca96c87b7ad4753c599da10679f363bf9e3a936e24928c16be39cb53",
+            "zip": "assets/animations/Climbing.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Cross Punch.fbx",
+            "size": 382192,
+            "sha256": "52b37433b036d288e5ea4a2706426da3dc6bdd343bf73de8c4659688336d62c8",
+            "zip": "assets/animations/Cross Punch.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Crouch Idle.fbx",
+            "size": 367472,
+            "sha256": "31a9b78b24def48edf4a345ff8c6acbe55066fc8a0299aae5e7483d5088efe2a",
+            "zip": "assets/animations/Crouch Idle.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Crouched Walking.fbx",
+            "size": 310160,
+            "sha256": "a1d4acab66128a84f6878d8cf4be6729349ad5e671e99076ea0afb200aa1cf1f",
+            "zip": "assets/animations/Crouched Walking.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Descending Stairs.fbx",
+            "size": 365856,
+            "sha256": "12a0874fae4308d12a5c6a2a3a6a01ca56bfa2f8ba98b0165e59ff1e3c68226d",
+            "zip": "assets/animations/Descending Stairs.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Falling Idle.fbx",
+            "size": 333840,
+            "sha256": "eba50afee8d66a16b5f447905a3618fef53a58943d77865d4d5479083cd95806",
+            "zip": "assets/animations/Falling Idle.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Falling To Landing.fbx",
+            "size": 368016,
+            "sha256": "8b05db69a797e71196149f6f29b5f4d3f1e88fbec8d23318b0c714773fdc2abb",
+            "zip": "assets/animations/Falling To Landing.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Jump.fbx",
+            "size": 556864,
+            "sha256": "b9affb6a8b67e89b88a7ff71da05c899964601300e7103a78dcead0a0659d586",
+            "zip": "assets/animations/Jump.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Kicking.fbx",
+            "size": 392272,
+            "sha256": "9a2aed8c971cc79c307d11d89af5def948b57eb29f4febf81da2f84e46daf38c",
+            "zip": "assets/animations/Kicking.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Left Strafe Walk.fbx",
+            "size": 368048,
+            "sha256": "32f2f89be2d1fc17e3743801ed13238e8edac2b14c0365d696c5cdc3f9eb5e0c",
+            "zip": "assets/animations/Left Strafe Walk.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Left Turn 90.fbx",
+            "size": 365856,
+            "sha256": "a2fa987d5bfc34b932a5e438418dd8824ef13440a63650a1541793b97e80b523",
+            "zip": "assets/animations/Left Turn 90.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Pushing.fbx",
+            "size": 597296,
+            "sha256": "97b3c8cbf4aa5eae46bbb31c556b872156361289b4d11cb55583f1ed8a24eee4",
+            "zip": "assets/animations/Pushing.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Right Strafe Walk.fbx",
+            "size": 367872,
+            "sha256": "b96622543c6de7c1b6535b97f05f50d9602c4b57fa6ea39ebda43eb83359acd8",
+            "zip": "assets/animations/Right Strafe Walk.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Right Turn.fbx",
+            "size": 324880,
+            "sha256": "1ab1942af16e550b54bdc402db175863d030adccb6324619094d7a2c74dcbf9d",
+            "zip": "assets/animations/Right Turn.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Running.fbx",
+            "size": 339888,
+            "sha256": "6341133a2d91d30cda78ad9413c9841d91baaa4c889a57c7481539b681539a2f",
+            "zip": "assets/animations/Running.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Sit To Stand.fbx",
+            "size": 460816,
+            "sha256": "4629f7b0d2ddc8a3ccabc97e8c5dd9d2d466151d861922ba4df88cb5f68d4b36",
+            "zip": "assets/animations/Sit To Stand.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Sitting Idle.fbx",
+            "size": 481984,
+            "sha256": "dcc87e7918b7fac1b8a1b7915230afc5f34fa398c1468718478b3f550ea1a6cc",
+            "zip": "assets/animations/Sitting Idle.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Stand To Sit.fbx",
+            "size": 455056,
+            "sha256": "91a66bd468fb5512e4011d8b446314ac31c0f72fd8b6a13e317ff104c1fe6623",
+            "zip": "assets/animations/Stand To Sit.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Talking.fbx",
+            "size": 642736,
+            "sha256": "324108a6defe181466cdf83a897e46363ecdba77e694b5c88ca02b2cc9fc16e9",
+            "zip": "assets/animations/Talking.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Talking1.fbx",
+            "size": 704112,
+            "sha256": "56eff5d5c0a88c0d8e67640f63883196141dd1cee8c66787ec09d7ac9fa17ded",
+            "zip": "assets/animations/Talking1.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Talking2.fbx",
+            "size": 587072,
+            "sha256": "3ab1ebfe3d33184b6eb4de13f5391ae32fcf6a999a8d5741437eb77b81b1232c",
+            "zip": "assets/animations/Talking2.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Walking Backwards.fbx",
+            "size": 383520,
+            "sha256": "09a9ece279c02ab0eb77bea75df33272c3fa0601478adfa835ea29575902f1d1",
+            "zip": "assets/animations/Walking Backwards.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Walking.fbx",
+            "size": 371648,
+            "sha256": "0d07d131011b360e3c581b13cea04e726fdfd1b517375b7bf7733963b4b744a2",
+            "zip": "assets/animations/Walking.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/WalkingM.fbx",
+            "size": 376976,
+            "sha256": "bd0745a0c8a1074710012e372e387b1254aa10862440b19e7c9cec15a7b29b45",
+            "zip": "assets/animations/WalkingM.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "animations/Waving.fbx",
+            "size": 8015584,
+            "sha256": "b99bfcafe8b3f4046dd9d7ef7dc44b1f5d738a46721da283a108acf9ff482a7a",
+            "zip": "assets/animations/Waving.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/avatars.json",
+            "size": 9040,
+            "sha256": "a869fcccd397b3e43881a501ee56e0ffd12846570ab734e52def4f11045d1ee9",
+            "zip": "assets/avatars/avatars.json",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/becca.glb",
+            "size": 3743468,
+            "sha256": "e4f74cb612d529f4c788d2dd4ff7ecb759fae5b7471aa64270254ad4033b138b",
+            "zip": "assets/avatars/becca.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/btw_for_mixamo.fbx",
+            "size": 4022912,
+            "sha256": "8f666e187cf8fe4fe87ab3695dafa0338cb5d07c8a0e7a1e6d1728394c27d362",
+            "zip": "assets/avatars/btw_for_mixamo.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/chrome_man.glb",
+            "size": 2780944,
+            "sha256": "78137318a4e9767c13c1ea6e905599952adc022644dfbbda9254d58d88e1fe61",
+            "zip": "assets/avatars/chrome_man.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/cy_for_mixamo.fbx",
+            "size": 7988704,
+            "sha256": "8b51a9c901c1e8fd382386c6a83b0f0000f0c890b0b78ca65638c7d908513f5d",
+            "zip": "assets/avatars/cy_for_mixamo.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/cyborg_g8.glb",
+            "size": 3676760,
+            "sha256": "bb38d90347ac528f5a4028f9c1084eeee3f1e111df67a76dad0267a48a36822b",
+            "zip": "assets/avatars/cyborg_g8.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/eidos.glb",
+            "size": 3468416,
+            "sha256": "faf0c2727909860b3ae6f0e4ce00ce908b549cdcc51c29262a0eb57d00b1e7f4",
+            "zip": "assets/avatars/eidos.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/freddy.glb",
+            "size": 1740264,
+            "sha256": "7ea5fc33fedbf8a2d1225a3ccacef678d249f2ad383c5f0b3a4e73da63dd6565",
+            "zip": "assets/avatars/freddy.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/girl.glb",
+            "size": 7131672,
+            "sha256": "6d317952758e688f4678973d7455c675c579b457b1d14e6d20636b000c4a737a",
+            "zip": "assets/avatars/girl.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/hb_for_mixamo.fbx",
+            "size": 6602304,
+            "sha256": "b450153c14254c52c53bce910c5d89d1179bfd25b4e7dba5deab79e096aae67b",
+            "zip": "assets/avatars/hb_for_mixamo.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/jason.glb",
+            "size": 3171928,
+            "sha256": "1173a0a01853c5689c0abdaa0a864f8d037de5bba52b69420fffc6da180287cb",
+            "zip": "assets/avatars/jason.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/maldraven.glb",
+            "size": 3519800,
+            "sha256": "a224b400cbc7bda0a224c5960bfe504e4679ec195bfb4b3febe1056e4d5cd6a3",
+            "zip": "assets/avatars/maldraven.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/nexmora.glb",
+            "size": 2181768,
+            "sha256": "235de58d756de590d21d5fc81ba6893f52e802bcbb21d39eae1ed646fc64a13f",
+            "zip": "assets/avatars/nexmora.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/rita.glb",
+            "size": 3497812,
+            "sha256": "eae659d6f2a7c8a6ba37b52ca51534764baadcd4c80c00b47a69875cb312ca11",
+            "zip": "assets/avatars/rita.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/robot.glb",
+            "size": 5095892,
+            "sha256": "fe3135b3e21f9cfb737eb9053a0a7827c9974b4de87b85735d90f06b6ed92657",
+            "zip": "assets/avatars/robot.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/scifi_girl.glb",
+            "size": 1416032,
+            "sha256": "0258af4deac395b3d410ff5e5a5f3ec10255c16576cd435f98d173694ab85249",
+            "zip": "assets/avatars/scifi_girl.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/soldat.glb",
+            "size": 13096868,
+            "sha256": "fbc5c7dc0f3d9b57fabd813c4e8f3c21f0328e33ed33717fe651688efeac1747",
+            "zip": "assets/avatars/soldat.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/terminator.glb",
+            "size": 3531084,
+            "sha256": "ced126f03a6fcbf9de0f1aaa8f698a23d0bc8df9a0a2154fe9ad075e2c1897c5",
+            "zip": "assets/avatars/terminator.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/young_boy.glb",
+            "size": 2976732,
+            "sha256": "32cd6acad8f46fb2ab5b8a966cfe692530985f49c6492758a5d8168fff053f4d",
+            "zip": "assets/avatars/young_boy.glb",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/zombie-smoke-mummy-character-12-mb.fbx",
+            "size": 971344,
+            "sha256": "1bf26db536d17855d8579b61b0b2a318a1ef5607b1c9728a4e007a9c06ae86cf",
+            "zip": "assets/avatars/zombie-smoke-mummy-character-12-mb.fbx",
+            "in": "repo"
+        },
+        {
+            "path": "avatars/zombie_scientist.glb",
+            "size": 1727904,
+            "sha256": "0e798a744347e96d54c8fc17d11f86023f107d09cd1ddff3f3fcdabbf1744995",
+            "zip": "assets/avatars/zombie_scientist.glb",
+            "in": "repo"
+        },
+        {
+            "path": "covers/holodeck.webp",
+            "size": 234796,
+            "sha256": "79e0945ea05ea9e32812c407479ae068ff4261fe2246fd00f094c994a8ae867a",
+            "zip": "assets/covers/holodeck.webp",
+            "in": "repo"
+        },
+        {
+            "path": "fbx-loader.js",
+            "size": 50191,
+            "sha256": "655d34717fadf8903592394ce93bb8f2f5c949e137b4a37d452edbb471e543f3",
+            "zip": "assets/fbx-loader.js",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/MODELLING.md",
+            "size": 4250,
+            "sha256": "3d3caf433601d4e53c8264c2817ea9fad5433703eb976e523142c37191fa4601",
+            "zip": "assets/holodeck/MODELLING.md",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/anim.json",
+            "size": 8735,
+            "sha256": "7cabc73c879c92251ce3a512d82d72a8febf97d354e4a1dfbe9a848b32431803",
+            "zip": "assets/holodeck/anim.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/bodies.json",
+            "size": 1245,
+            "sha256": "1c5bcbe876d6a096fcef509eab277c06e32481e87b280ff1702efec684ce375f",
+            "zip": "assets/holodeck/bodies.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/gestures.json",
+            "size": 330,
+            "sha256": "198044da692e68be4383cfb4947ad6d67585a38fe44c61d63e03bf0928697570",
+            "zip": "assets/holodeck/gestures.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/host-world.json",
+            "size": 77,
+            "sha256": "d297ad0bb9aaa6524c42da990448524add8be373ddec43fa7100dd522af9c4d2",
+            "zip": "assets/holodeck/host-world.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/materials.json",
+            "size": 226,
+            "sha256": "0c09f6be70948db1c6b375323074ee69eb9ec20a1058f8a1aae202f4310393c6",
+            "zip": "assets/holodeck/materials.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/db.bin",
+            "size": 4477410,
+            "sha256": "a6e15a050a2aa3f138741f18776e0acd4294174d5458a1fd7d535264c68572ec",
+            "zip": "assets/holodeck/motion/db.bin",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/db.json",
+            "size": 2705,
+            "sha256": "1ece5117e39002b930b36f4269ee2950221851e54f2ec56f630056fc4ea66805",
+            "zip": "assets/holodeck/motion/db.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Dataset_List.csv",
+            "size": 6446,
+            "sha256": "f4db941e17b11f698d577044ca75543a72ba6e4cef77c6054de37e5ecd8c859c",
+            "zip": "assets/holodeck/motion/takes/Dataset_List.csv",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Frame_Cuts.csv",
+            "size": 10036,
+            "sha256": "e3c1d2beab6486e083622cef6a5402fe9b20edc75a9963ea30675c67ec29ee82",
+            "zip": "assets/holodeck/motion/takes/Frame_Cuts.csv",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_BR.bvh",
+            "size": 1223608,
+            "sha256": "8f4b4b127e9bb3445771598ed773b1d0b2543038355b433e521bd61f197af979",
+            "zip": "assets/holodeck/motion/takes/Neutral_BR.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_BW.bvh",
+            "size": 1809687,
+            "sha256": "3004a92b14d9b561c73bdee578a4b60f7d680df78fdd9a1ba87e33e88f0b5522",
+            "zip": "assets/holodeck/motion/takes/Neutral_BW.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_FR.bvh",
+            "size": 912122,
+            "sha256": "a172b3e7d21352efb6babf1dc2c70c8070b617a8ff4dff4349b1008bbec508c8",
+            "zip": "assets/holodeck/motion/takes/Neutral_FR.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_FW.bvh",
+            "size": 1627038,
+            "sha256": "a181e952b8b1ca7f1f5f5d4974197f203222e58869f97c9c829fae4fab5944a4",
+            "zip": "assets/holodeck/motion/takes/Neutral_FW.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_ID.bvh",
+            "size": 203087,
+            "sha256": "2fe836d3af749175634d92f04880119c14fda896f61a33cb23878e5c42c1bd30",
+            "zip": "assets/holodeck/motion/takes/Neutral_ID.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_SR.bvh",
+            "size": 646396,
+            "sha256": "173cfaf9c6a13461c423fe3841ce8047c3fb5238eb6a982b3ff5aad52e9e7588",
+            "zip": "assets/holodeck/motion/takes/Neutral_SR.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_SW.bvh",
+            "size": 1232935,
+            "sha256": "ac599bc2f6fa0b6c8a9c5aa982c4c9b719a5df6dfb89a1ea2cc69a17bcfa11a4",
+            "zip": "assets/holodeck/motion/takes/Neutral_SW.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/motion/takes/Neutral_TR1.bvh",
+            "size": 1512746,
+            "sha256": "7ced16b01ae5fff92cc383e57c9cd77eebcf8fa6116892752206285aec889ec2",
+            "zip": "assets/holodeck/motion/takes/Neutral_TR1.bvh",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/perf.json",
+            "size": 5590,
+            "sha256": "b1d8ddd802f30da94c6e0b3f6eafd3ec126fc7d5006ac1b7092a294369881a00",
+            "zip": "assets/holodeck/perf.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/sm-diag.json",
+            "size": 1182,
+            "sha256": "4984517e6ca938113e69a24045bad79bdb1cc52061226ae667b5d14c8c48335b",
+            "zip": "assets/holodeck/sm-diag.json",
+            "in": "repo"
+        },
+        {
+            "path": "holodeck/voice.json",
+            "size": 264,
+            "sha256": "e3f97882bf4942de64c6b3755e5fffdb54b7e80429de65e265c1dcc951906597",
+            "zip": "assets/holodeck/voice.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/README.md",
+            "size": 2151,
+            "sha256": "59e4e730317e45c3a345ce1eb7a95c20d24b8b8e676890efe1c589144c1ce770",
+            "zip": "assets/materials/README.md",
+            "in": "repo"
+        },
+        {
+            "path": "materials/apple-leaf-2.material.json",
+            "size": 214,
+            "sha256": "94ef88ad3a52171aae0c88557f05ff6ed580cc91a4b8707eac99246d66bce4af",
+            "zip": "assets/materials/apple-leaf-2.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/apple-leaf.material.json",
+            "size": 209,
+            "sha256": "7c62ef9ae31a467fe4b7faeec22d6f630e1564e4cafef6b91c3f44623d0ee0db",
+            "zip": "assets/materials/apple-leaf.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/banner-cloth.material.json",
+            "size": 248,
+            "sha256": "d2f057b12e1e7810e1cf63c76ad28711b1eb5493c541c080363469274e48c1c3",
+            "zip": "assets/materials/banner-cloth.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/bark.material.json",
+            "size": 184,
+            "sha256": "a9819f79f3a28a88e85ed1f19f2879ab70c06ffd05d235788e5b87ef3bb56f45",
+            "zip": "assets/materials/bark.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/crystal.material.json",
+            "size": 470,
+            "sha256": "8fc7ab2c1be79a9ad4e8c922ec38dc462c7f06a2d57753b1319aeea867b9a85a",
+            "zip": "assets/materials/crystal.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/esasim-logo.material.json",
+            "size": 240,
+            "sha256": "87bcd9950963188791d537e9faa340c0ed5896d8cf0b2f6a6ac0e4b5208940e5",
+            "zip": "assets/materials/esasim-logo.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/falling-water.material.json",
+            "size": 590,
+            "sha256": "08230646ef48931c72038201acaffcc274951dd2e37fa75d8df04ca97a3d29b5",
+            "zip": "assets/materials/falling-water.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/floor-ao.material.json",
+            "size": 282,
+            "sha256": "8aa8a8b500c6fdc88f90614f450333cd963b7a14112121e04e29f72104746233",
+            "zip": "assets/materials/floor-ao.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/glass.material.json",
+            "size": 218,
+            "sha256": "fc213f9a9def0f158fe69ceaaa74976accecc7d0bab5cbbc8b1c120ee6a7214f",
+            "zip": "assets/materials/glass.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/glaze.material.json",
+            "size": 225,
+            "sha256": "959a8273088fabb0094909397cc7f41e35a2a51c16db14cb988a4e1b83be8a64",
+            "zip": "assets/materials/glaze.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/gold.material.json",
+            "size": 178,
+            "sha256": "8cd304c84663938f0a6637703f80ee68f6faa666c2667e7ffc1d6899d942cd1b",
+            "zip": "assets/materials/gold.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/grass.material.json",
+            "size": 145,
+            "sha256": "b9ac89703d09b1e73f4d61e1fd7573e0055d256a7c8b99e222ac451c976d8afe",
+            "zip": "assets/materials/grass.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/jet-water.material.json",
+            "size": 370,
+            "sha256": "5e866b8070544b5c2ac1d110b6c5b4e1f40af649cff8295f3e054ca1c519352b",
+            "zip": "assets/materials/jet-water.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/leaf.material.json",
+            "size": 137,
+            "sha256": "0f03f160b03881c4a0c7c8e96d8019f6b1acbe33978aea98e53545f56eed7087",
+            "zip": "assets/materials/leaf.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/limestone-plain.material.json",
+            "size": 226,
+            "sha256": "7d3b322694208f7e02ef7f98eb9c24d15bce146bb2f8346c0a93023832469835",
+            "zip": "assets/materials/limestone-plain.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/limestone.material.json",
+            "size": 262,
+            "sha256": "e856ece742d0532fdd41ee5eaa79e8fba2a229bd02ef599d75eeca515d7aecb2",
+            "zip": "assets/materials/limestone.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/linen.material.json",
+            "size": 262,
+            "sha256": "b4c1d77562ad582ed94846650456fc52a71683a22f6f2fbe75a1df8b73950d51",
+            "zip": "assets/materials/linen.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/marble-floor.material.json",
+            "size": 498,
+            "sha256": "244d0f077dc7145918c81a62485cc5a757f8ce548fe22cb33a44a8959c35eb5a",
+            "zip": "assets/materials/marble-floor.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/marble.material.json",
+            "size": 190,
+            "sha256": "9ec2949d583c5bfb86902266a45d25930fd47429e512d9e5dc564ec5b2437e03",
+            "zip": "assets/materials/marble.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/oak-door.material.json",
+            "size": 271,
+            "sha256": "eab2e26a0272b5cb9e8e8d242ee426e1eb38c9a49eb396bbddeb88763a178c7c",
+            "zip": "assets/materials/oak-door.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/soil.material.json",
+            "size": 225,
+            "sha256": "110d3fddd781cb5e2a549cfd66a707e6e1fc4f1f9beb4bb8153cfa691185ef7d",
+            "zip": "assets/materials/soil.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/walnut.material.json",
+            "size": 298,
+            "sha256": "9d277aa40e0134807fafd97322079456edac2a80a8d2e83f02ef677bfa739228",
+            "zip": "assets/materials/walnut.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/water.material.json",
+            "size": 509,
+            "sha256": "cbb95346ff06453feaf5d343602948070684bbfb47f45f29f898cddc0e109ff0",
+            "zip": "assets/materials/water.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/wicker.material.json",
+            "size": 292,
+            "sha256": "650d44a28de12d60340787e6936088ecc032b8b2d5f290b87293e8a98c0af8cb",
+            "zip": "assets/materials/wicker.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/wrought-iron.material.json",
+            "size": 288,
+            "sha256": "55f8166c01abb9cc80ae047c3b0fd1be54021faf0027cbf711b2755fa9a4425f",
+            "zip": "assets/materials/wrought-iron.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "materials/zellige.material.json",
+            "size": 465,
+            "sha256": "4718ad7f8865626c9c18398b6065bbb490c1e2b935d447ce8b51bf08c5ded57c",
+            "zip": "assets/materials/zellige.material.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/AI Assistant.glb",
+            "size": 5979328,
+            "sha256": "bb72313afdec34094f1dacb6ad6a50c08e9e066998007ada356e3d6fe75ee57b",
+            "zip": "assets/models/AI Assistant.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-fruit.model.json",
+            "size": 5165,
+            "sha256": "36c854ebd97e9ffa941d627364b4cb1c09fb467e8cac43941f2306e5e80cfef6",
+            "zip": "assets/models/apple-fruit.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-gold.model.json",
+            "size": 1355,
+            "sha256": "9a011456fd1b105ac26e22c83b7b16a5502c21f3d48d71c9b2fd4561b37b7d9b",
+            "zip": "assets/models/apple-gold.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-green.model.json",
+            "size": 1358,
+            "sha256": "481aab53d2b191f201ba6c619495de45e9976d0959350c88e57feabc943423f0",
+            "zip": "assets/models/apple-green.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-leaves-top.model.json",
+            "size": 823,
+            "sha256": "5eabde4f9a21ddf6ec8cdfe78ea7c6c9f44aed2362a5de982807e707066d72fe",
+            "zip": "assets/models/apple-leaves-top.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-leaves.model.json",
+            "size": 20032,
+            "sha256": "e55a57ce3f4b83411b848460b918badd68740d750c1f982715cbf02e5a15e4c8",
+            "zip": "assets/models/apple-leaves.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-tree.model.json",
+            "size": 351,
+            "sha256": "a7acf99d62d2d51240a8ac38a61492a0d678189ed27e220167c0f65359b313f7",
+            "zip": "assets/models/apple-tree.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-twigs.model.json",
+            "size": 11934,
+            "sha256": "648b74d9a7dc4edeccb07221351f372e61826fdba6cda5036145c4b5199c57fa",
+            "zip": "assets/models/apple-twigs.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple-wood.model.json",
+            "size": 7386,
+            "sha256": "018d5b5592115de26aee9883cd521fc5c93d71f5564a91755cd86ddcf9aa5459",
+            "zip": "assets/models/apple-wood.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple.model.json",
+            "size": 1339,
+            "sha256": "ab3b187aede38dd6e65169c4bf8e3f8ddcdf9e74b34a0ad2f72d7cff3b6a453a",
+            "zip": "assets/models/apple.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/arch-trim.model.json",
+            "size": 2041,
+            "sha256": "9939619646d12dba95092da0981991e494186a7d28b97e262bce029b81e701ee",
+            "zip": "assets/models/arch-trim.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/arch-window.model.json",
+            "size": 1779,
+            "sha256": "d02ab39195170e8cc13542ed17699cfb18194d07c444ed3942e792df97680eae",
+            "zip": "assets/models/arch-window.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/banner.model.json",
+            "size": 11662,
+            "sha256": "bca932326bcf1f0022e389c306963cc401e338de1e850962f3d7956dacdfe8b1",
+            "zip": "assets/models/banner.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/camel-gallery.model.json",
+            "size": 3637,
+            "sha256": "100232429e61a703320c4363bcbefa93dfef552515037b987401db065ce7c0df",
+            "zip": "assets/models/camel-gallery.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/castle-door-leaf.model.json",
+            "size": 4619,
+            "sha256": "ff5111cf47000d7b3bd5c66ec2d4ed40366c37d3d23d6f0a8dbbd2f3a2ac3ab4",
+            "zip": "assets/models/castle-door-leaf.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/castle-doors.model.json",
+            "size": 236,
+            "sha256": "267c1f5445c923d9649d400fee74109861de61cdde0713c49f1d0f667e5706a0",
+            "zip": "assets/models/castle-doors.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/cave.glb",
+            "size": 8495168,
+            "sha256": "58365f358792c4ad0e782bdfc84d2947920aa7505638222f777a70b3c059719d",
+            "zip": "assets/models/cave.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/chandelier.model.json",
+            "size": 13559,
+            "sha256": "3687d63ecccb24a781e32e7e072af51bba7850398cf5a98221c6bc349de83e0d",
+            "zip": "assets/models/chandelier.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/column.model.json",
+            "size": 1557,
+            "sha256": "d33718975f11ed308e241eac1a30e0c8e6b8feba81f1a0550b8010da7d19536b",
+            "zip": "assets/models/column.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/console-table.model.json",
+            "size": 4947,
+            "sha256": "9a102ada08b6418c580d7c0a3b89cbc698342554e8048d26d2debadde7f52797",
+            "zip": "assets/models/console-table.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/dome.model.json",
+            "size": 1428,
+            "sha256": "a771154dfa9a037f7bd1715e82c356fd61732bb5583402617bd53b7ce0bbf15b",
+            "zip": "assets/models/dome.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/exterior.model.json",
+            "size": 7162,
+            "sha256": "6ff7e170f9ffba43db7f57bc3b454168a5d553dd626872c10c637875e36ca662",
+            "zip": "assets/models/exterior.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/floor-ao.model.json",
+            "size": 261,
+            "sha256": "39d67a5e1fec96223a40cee86c2286aeadb9e6dc8086f4b2d952d7d75e896129",
+            "zip": "assets/models/floor-ao.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/fountain.model.json",
+            "size": 6045,
+            "sha256": "610baa30f5a6ba827f8f39fc04652f52127e9f276b9746cb1739d7ba1824b346",
+            "zip": "assets/models/fountain.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/framed-painting.model.json",
+            "size": 2142,
+            "sha256": "8ef84a55841a1d92add7174a86058ca08a45f1f42cd2a32d2ac3a180b6a7147b",
+            "zip": "assets/models/framed-painting.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/garden-bed.model.json",
+            "size": 7771,
+            "sha256": "73cd9e7b61989cb4bdf8e5dd6bc74a151e56001f4df2bedabf5f65fcc9b55c29",
+            "zip": "assets/models/garden-bed.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/glazed-urn-original.model.json",
+            "size": 919,
+            "sha256": "bdf4084d5dae39487d3f41c39638f6a46cc890f6b794de67dc984007338dfe51",
+            "zip": "assets/models/glazed-urn-original.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/glazed-urn.model.json",
+            "size": 256,
+            "sha256": "ade86c0aaf8cbb3f01e8ac28c054f40e9870f554ba15ac141ce991693dc6f42a",
+            "zip": "assets/models/glazed-urn.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/hall.model.json",
+            "size": 8825,
+            "sha256": "7d3091b939727211741e3863ee028502a772bfb025d0626c5a58754469325ebd",
+            "zip": "assets/models/hall.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/lantern.model.json",
+            "size": 702,
+            "sha256": "d93d293205ce905d4b62ff5cf0a521bf3761bb49c5c36ff21fe0d9bb772ff7d8",
+            "zip": "assets/models/lantern.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/leaf-card-b.model.json",
+            "size": 291,
+            "sha256": "5e4799469c31525f2c09e3255bebe7e143df617c066195312b8284213e95a46c",
+            "zip": "assets/models/leaf-card-b.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/leaf-card.model.json",
+            "size": 289,
+            "sha256": "741cea9c03dc14321e3de0fcda57aa28074307b87c8cbe511615293a4c5180ac",
+            "zip": "assets/models/leaf-card.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/leaf-cluster.model.json",
+            "size": 429,
+            "sha256": "f134ce2b4d11ce925a4b5755361c120d171bb83a0e8491f4fbdd9aac208666e0",
+            "zip": "assets/models/leaf-cluster.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/marble-column.model.json",
+            "size": 1369,
+            "sha256": "3ede125be1b9499be83697b525a175ac65412d61608ebe63ce5d0a2cc0f41998",
+            "zip": "assets/models/marble-column.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/oculus-trim.model.json",
+            "size": 3491,
+            "sha256": "af2b7a5cd0dff5c8dfa371fe1d49f8482a28f7b4a2716d238e96aa81bdd547c1",
+            "zip": "assets/models/oculus-trim.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/portal.model.json",
+            "size": 3011,
+            "sha256": "42f6ef3ebc3d2a937e2f1f3ebd3d902b6c4e57f9287a4ea718bebadd9f9953c6",
+            "zip": "assets/models/portal.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/room-trim.model.json",
+            "size": 4069,
+            "sha256": "7a4ef09f87adc7a1345ce6b9e4625cb38b587f27c8795a61814b9dfec7b59c99",
+            "zip": "assets/models/room-trim.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/tiered-fountain.model.json",
+            "size": 9633,
+            "sha256": "f41857d2dedd864f10b9818e462658b167c87dff4a2cdc51475a24c5f37f774b",
+            "zip": "assets/models/tiered-fountain.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/vortex-portal-back.model.json",
+            "size": 693,
+            "sha256": "9766ceaca23bd42e7ec196829199dbe3ad43ce8217e565252b7e1722f1cedd8f",
+            "zip": "assets/models/vortex-portal-back.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/vortex-portal-to-base.model.json",
+            "size": 686,
+            "sha256": "54da461b762e644fbc1174872162f906a05c59d64fd2b14ab5c92e1a17234a12",
+            "zip": "assets/models/vortex-portal-to-base.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/vortex-portal-to-caves.model.json",
+            "size": 697,
+            "sha256": "607a0021b43704ceca959958c7b6b8bb9a8d80b9a1bfc0ad48ab3677c4b8a85e",
+            "zip": "assets/models/vortex-portal-to-caves.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/vortex-portal.model.json",
+            "size": 691,
+            "sha256": "4645862f9cb7f33156c67e8b6109e6956b3c897c66ec9fa8078bd65d2767375e",
+            "zip": "assets/models/vortex-portal.model.json",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/generation.json",
+            "size": 1413,
+            "sha256": "0f1703520e972b7656693ce95fa26db634e51521dc1facd2b115042e0c36e2f6",
+            "zip": "assets/paintings/generation.json",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_01_seed7.jpg",
+            "size": 289327,
+            "sha256": "39ecedb68e54150f4d8e74b8dbb802df4288a427588bb8f6b537e64c6d47fc7d",
+            "zip": "assets/paintings/image_01_seed7.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_02_seed8.jpg",
+            "size": 330451,
+            "sha256": "ae7b2fde0082e4d9f6d11f8814f3ffe172ee8d894992ec640f1f494d07398dd3",
+            "zip": "assets/paintings/image_02_seed8.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_03_seed9.jpg",
+            "size": 325806,
+            "sha256": "4362566ede014be9d04e9bdca5a09be3dfb1ca9cff222b8b1258959c2429600f",
+            "zip": "assets/paintings/image_03_seed9.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_04_seed10.jpg",
+            "size": 284880,
+            "sha256": "fe1579a45af96f9c716e60b08c007486c96be8be16293ce46e2865adc491b227",
+            "zip": "assets/paintings/image_04_seed10.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_05_seed11.jpg",
+            "size": 331788,
+            "sha256": "45d7bd3465860c60517228d61ecefe7b701fa0f0898411ac284d9f44a5300db5",
+            "zip": "assets/paintings/image_05_seed11.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_06_seed12.jpg",
+            "size": 296709,
+            "sha256": "f6ef3cab28e3fe2b8b3335dfd0d6e3702e37d1d85d3e61ea74462bb6580994c6",
+            "zip": "assets/paintings/image_06_seed12.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_07_seed13.jpg",
+            "size": 282132,
+            "sha256": "9c542f3ab3893bd7ffea5569311df00738b689d9de7e74468ed5eca7eb0de7b0",
+            "zip": "assets/paintings/image_07_seed13.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_08_seed14.jpg",
+            "size": 255865,
+            "sha256": "e0ba8520b11a4b9a7c26aa5e76c03a3035eb1dad94605262941a61943c03db2b",
+            "zip": "assets/paintings/image_08_seed14.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_09_seed15.jpg",
+            "size": 285435,
+            "sha256": "854c3f7e0f6c1fbd93da798173051d1803bf62f4b2fc1ba196b599011c4ca551",
+            "zip": "assets/paintings/image_09_seed15.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_10_seed16.jpg",
+            "size": 283627,
+            "sha256": "44bd7a8517fc3add8d845e1d780e9ad24289d2baf4f022e5201a5bd189d5b429",
+            "zip": "assets/paintings/image_10_seed16.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_11_seed17.jpg",
+            "size": 272771,
+            "sha256": "57be11d674a72a5e535716c5827612b81d08b169a952a544e6635a381fcaecfd",
+            "zip": "assets/paintings/image_11_seed17.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_12_seed18.jpg",
+            "size": 296269,
+            "sha256": "6f0ecb2a51bf8229ad422989da7d5b121d109c048eea27ef7c44619b8faaa0f3",
+            "zip": "assets/paintings/image_12_seed18.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_13_seed19.jpg",
+            "size": 306440,
+            "sha256": "fd0c8502ec3feb2263f96a77d330ebd91e53c7a1b703b7071e104bac25bd0b76",
+            "zip": "assets/paintings/image_13_seed19.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_14_seed20.jpg",
+            "size": 323374,
+            "sha256": "d2a2feb4ef09cc151cd321e0864644742be13d08d6bd8148ee39a32ce764cdb4",
+            "zip": "assets/paintings/image_14_seed20.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_15_seed21.jpg",
+            "size": 374563,
+            "sha256": "294616ca32e3d333f07c1a3583f247d725e401388a915f4289f71b4201187136",
+            "zip": "assets/paintings/image_15_seed21.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "paintings/image_16_seed22.jpg",
+            "size": 260288,
+            "sha256": "643c5bb3e6cbe5db308fc49623c2399d1bd4be076112515ef5f1a09cbd2a30a3",
+            "zip": "assets/paintings/image_16_seed22.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "soundtracks/Track_39_65BPM_G-major.mp3",
+            "size": 1044384,
+            "sha256": "d286276ab9b7010149c91d2950a31ec8ed0895776888dfaa72ddb8cb99fab13f",
+            "zip": "assets/soundtracks/Track_39_65BPM_G-major.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "textures/banner.png",
+            "size": 1429,
+            "sha256": "076393ab452bd55faec6a92a72a20f40a57eb924c23d343daf65809cf62b1caf",
+            "zip": "assets/textures/banner.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/esacode-logo.png",
+            "size": 25614,
+            "sha256": "5165bee68f3a011323761eb87cfae64a9f5076c092c6f27f2627a1a1820c1091",
+            "zip": "assets/textures/esacode-logo.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/floor-ao.png",
+            "size": 13939,
+            "sha256": "90c7efbca5340803fc529d6484d41c36cac20aa4e961abf4ad02acb8f58c47c2",
+            "zip": "assets/textures/floor-ao.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/limestone.jpg",
+            "size": 61633,
+            "sha256": "dc5e5db355b461f81605e28481447293be2a84e43f62c54a49f81541d27066dc",
+            "zip": "assets/textures/limestone.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-01.jpg",
+            "size": 418485,
+            "sha256": "41b3e951af0da3c85cb4e5cbf223237d78db1b64c069e4b154be22943b36f66c",
+            "zip": "assets/textures/stone/stone-01.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-02.jpg",
+            "size": 418332,
+            "sha256": "f6811842ba3999d5d9c4e738c43dea9af86a84b4a57746a6fc76c9c311748f2a",
+            "zip": "assets/textures/stone/stone-02.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-03.jpg",
+            "size": 455130,
+            "sha256": "d16230c58ce1df42ac481bfb4b3c5d6605a1e0972ea805c8e2e9e49b7827e8ce",
+            "zip": "assets/textures/stone/stone-03.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-04.jpg",
+            "size": 487821,
+            "sha256": "98cefa8bab29ab984d0f1d391ac25b746d25243bb4bbad56091aa2303d363fca",
+            "zip": "assets/textures/stone/stone-04.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-05.jpg",
+            "size": 312371,
+            "sha256": "541148cdf174690979902254314f462e3ed3bacdc29f870bad70d1c4641f1b4d",
+            "zip": "assets/textures/stone/stone-05.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-06.jpg",
+            "size": 618709,
+            "sha256": "573234ab1c0eace6ad2de4a9cdda592f8245610e6cb9bfdc6e0a9221a5c17205",
+            "zip": "assets/textures/stone/stone-06.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-07.jpg",
+            "size": 681489,
+            "sha256": "a2cb28d70ba8df41708a3d0e9c884892a57e61ce2307ff2a4c8df4eab87b59d3",
+            "zip": "assets/textures/stone/stone-07.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-08.jpg",
+            "size": 591461,
+            "sha256": "1f522e06d9e93fa3caa77beebc8034303a1a4cd11bee278f305c187a29443dd9",
+            "zip": "assets/textures/stone/stone-08.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-09.jpg",
+            "size": 433564,
+            "sha256": "2fe5d86901747bec98d9935d73d01113e0b42b1e5a7067770536fca922f34bb8",
+            "zip": "assets/textures/stone/stone-09.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-10.jpg",
+            "size": 299508,
+            "sha256": "e282e49dd3029ca6c66cbd9ef77a223541def8f0336b3793fbb096b2a2b82e7c",
+            "zip": "assets/textures/stone/stone-10.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-11.jpg",
+            "size": 313820,
+            "sha256": "39a82beee1a0710fa48bded6307a4f51371417a28d10dccbdbc5b24eb9f34bf2",
+            "zip": "assets/textures/stone/stone-11.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-12.jpg",
+            "size": 102892,
+            "sha256": "cfd271f078fe036f0052f723cad637274baae65cfbefa953608fc7a88b7a67f6",
+            "zip": "assets/textures/stone/stone-12.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "textures/stone/stone-credits.json",
+            "size": 6054,
+            "sha256": "af0798e383a9bc600ea6738341a061751ce004b0a91d4fa224dac4a5c7074888",
+            "zip": "assets/textures/stone/stone-credits.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-1/claude.json",
+            "size": 66,
+            "sha256": "5c5271a37188b60ec1de82ef3dfbb991303df04eebaa65a131f3e6402429410c",
+            "zip": "assets/worlds/world-1/claude.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-1/lighting.json",
+            "size": 998,
+            "sha256": "f1eb9c8117e031540b15859bd6bd00e2b563ea37eb1671a5b7fe5465723d94f9",
+            "zip": "assets/worlds/world-1/lighting.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-1/scene.json",
+            "size": 127742,
+            "sha256": "fa7e1bda0884f447cac67f3f8e1fe3f855ae3b71064c0b18492018ae89d6e6ab",
+            "zip": "assets/worlds/world-1/scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-1/world.js",
+            "size": 670,
+            "sha256": "00944fbfa4a298118078268869180fd73a18ed290ae4078845059670473ff14f",
+            "zip": "assets/worlds/world-1/world.js",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-2/claude.json",
+            "size": 66,
+            "sha256": "5c5271a37188b60ec1de82ef3dfbb991303df04eebaa65a131f3e6402429410c",
+            "zip": "assets/worlds/world-2/claude.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-2/lighting.json",
+            "size": 290,
+            "sha256": "9bb87a129faf72c38c83138a06f65011f4b9b71c190b8aa03b2a626fc3a012c0",
+            "zip": "assets/worlds/world-2/lighting.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-2/painting.json",
+            "size": 388,
+            "sha256": "d47769b41a534d9041895b589efed02dd7406778dd1c87e2295e928b6e63c84e",
+            "zip": "assets/worlds/world-2/painting.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-2/scene.json",
+            "size": 7166,
+            "sha256": "19b59a41acc033d4a7d53afcfc505f82b8680ba111fbff36bbcf360a3bf2dd69",
+            "zip": "assets/worlds/world-2/scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-2/world.js",
+            "size": 36737,
+            "sha256": "86be687980820b171304476facd6c1155253f8b20cc4557d90f4f5f059c6dbb9",
+            "zip": "assets/worlds/world-2/world.js",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-3/lighting.json",
+            "size": 166,
+            "sha256": "03fbdabb573a7da13c529828b2f62dd275662a464f2949e9ac44b0bba0cefeda",
+            "zip": "assets/worlds/world-3/lighting.json",
+            "in": "repo"
+        },
+        {
+            "path": "worlds/world-3/scene.json",
+            "size": 290,
+            "sha256": "745821f8dd2be369eb44a7df73a750f1924423eca664a75b0b2ffdea23e38251",
+            "zip": "assets/worlds/world-3/scene.json",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-28T05:11:16+00:00"
+}

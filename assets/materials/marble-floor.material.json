@@ -1,0 +1,25 @@
+{
+ "kind": "esasim.material/1",
+ "id": "marble-floor",
+ "name": "Marble floor, 60 cm tiles, polished",
+ "generator": "tiles",
+ "params": {
+  "count": 4,
+  "joint": 0.006,
+  "joint_color": "#8c8780",
+  "alternate": "#f0e3cf",
+  "face": "marble",
+  "tilt": 3,
+  "wave": 2
+ },
+ "size": 2.4,
+ "resolution": 1024,
+ "bump": 1.6,
+ "clearcoat": 1,
+ "clearcoatRoughness": 0.02,
+ "clearcoatNormal": 1,
+ "envMapIntensity": 1.8,
+ "probe": true,
+ "glsl": "diffuseColor.rgb *= 0.62;",
+ "updated": "2026-12-14"
+}

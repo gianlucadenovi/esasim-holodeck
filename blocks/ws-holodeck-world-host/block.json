@@ -1,0 +1,55 @@
+{
+    "id": "ws-holodeck-world-host",
+    "version": "1",
+    "name": "Holodeck world host",
+    "category": "Simulation",
+    "icon": "network",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Runs beside the Holodeck VR world while you are in it: logs where you are for the AI Assistant and runs the behaviour scripts",
+    "help": "Wire its Live telemetry into the Holodeck VR world's Live input. The log lines PRESENCE, EVENT, PINS and WORLD are what the AI Assistant reads to know where you are and what you point at. Behaviour scripts are the project's behaviours/*.py assets (the view sends them when they change): def tick(world, dt), def on_event(world, ev), def setup(world); world.push / velocity / move / color / set_static / say / pin / unpin / director.",
+    "inputs": [],
+    "outputs": [
+        {
+            "id": "session",
+            "label": "Session",
+            "type": "files",
+            "formats": [
+                "json"
+            ],
+            "help": "The last presence, objects and pins when the session ends"
+        }
+    ],
+    "params": [
+        {
+            "key": "max_minutes",
+            "label": "Session length (minutes)",
+            "type": "number",
+            "default": 240,
+            "min": 1,
+            "max": 720
+        },
+        {
+            "key": "tick_hz",
+            "label": "Behaviour ticks per second",
+            "type": "number",
+            "default": 20,
+            "min": 1,
+            "max": 60
+        },
+        {
+            "key": "log_every_s",
+            "label": "Log your presence every (s)",
+            "type": "number",
+            "default": 2,
+            "min": 0.5,
+            "max": 60
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "esasim": {
+        "version": 2
+    }
+}

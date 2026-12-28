@@ -1,0 +1,253 @@
+{
+ "updated": "2026-12-28T05:03:29.737Z",
+ "fps": 90,
+ "frames": 22915,
+ "since": "2026-12-28T04:59:27.889Z",
+ "prof": {
+  "frames": 2676,
+  "update_ms": 1.69,
+  "flare_ms": 0,
+  "draw_cpu_ms": 1.67,
+  "draw_gpu_ms": 10.86,
+  "calls": 128,
+  "tris": 3435484,
+  "programs": 209,
+  "textures": 275,
+  "geometries": 277,
+  "canvas": [
+   3958,
+   2096
+  ],
+  "pixelRatio": 1.9414157812020423,
+  "xr": false,
+  "bloom": true,
+  "view": "director",
+  "engine": 301,
+  "parts_ms": {
+   "you_walk_sit": 0.03,
+   "script": 0,
+   "feet": 0,
+   "hands": 0,
+   "director": 0.92,
+   "avatar": 0.58,
+   "assistant": 0.06,
+   "room": 0,
+   "steps": 0,
+   "before_sounds": 0,
+   "sounds": 0.02,
+   "sun": 0,
+   "physics": 0.04,
+   "probe_loading_diag": 0,
+   "mirror_bodies": 0,
+   "comms_menu": 0,
+   "director_portals_misc": 0.02
+  },
+  "renders": {
+   "view": {
+    "per_frame": 1,
+    "ms_each": 1.6,
+    "calls_each": 128,
+    "from": null
+   },
+   "other:OrthographicCamera": {
+    "per_frame": 9,
+    "ms_each": 0.01,
+    "calls_each": 1,
+    "from": {
+     "at pass (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9265:151) < at Object.render (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9272:111) < at loop (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9950:123) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 14,
+     "at pass (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9265:151) < at Object.render (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9273:125) < at loop (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9950:123) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 54,
+     "at pass (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9265:151) < at Object.render (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9275:149) < at loop (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9950:123) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 53
+    }
+   },
+   "other:OrthographicCamera(screen)": {
+    "per_frame": 1,
+    "ms_each": 0.01,
+    "calls_each": 1,
+    "from": {
+     "at pass (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9265:151) < at Object.render (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9277:141) < at loop (runtime.js?v=20261217-voice1:834:18))), <anonymous>:9950:123) < at ti (three.js:3824:27309) < at i (three.js:40:4266)": 14
+    }
+   }
+  },
+  "heavy": [
+   {
+    "id": "hall",
+    "meshes": 70,
+    "tris": 1740846,
+    "shadow_casters": 62
+   },
+   {
+    "id": "garden-west",
+    "meshes": 15,
+    "tris": 391886,
+    "shadow_casters": 13
+   },
+   {
+    "id": "garden-east",
+    "meshes": 15,
+    "tris": 391886,
+    "shadow_casters": 13
+   },
+   {
+    "id": "fountain",
+    "meshes": 6,
+    "tris": 171840,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-n1",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-n2",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-n3",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-n4",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-s1",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   },
+   {
+    "id": "column-s2",
+    "meshes": 3,
+    "tris": 6924,
+    "shadow_casters": 3
+   }
+  ],
+  "lights": [
+   "HemisphereLight",
+   "DirectionalLight+shadow",
+   "PointLight",
+   "PointLight",
+   "PointLight",
+   "PointLight",
+   "PointLight",
+   "PointLight"
+  ]
+ },
+ "stalls": [
+  {
+   "t": "2026-12-28T05:00:28.225Z",
+   "ms": 336,
+   "xr": false,
+   "before": []
+  },
+  {
+   "t": "2026-12-28T05:00:28.699Z",
+   "ms": 469,
+   "xr": false,
+   "before": []
+  },
+  {
+   "t": "2026-12-28T05:00:29.614Z",
+   "ms": 901,
+   "xr": false,
+   "before": []
+  },
+  {
+   "t": "2026-12-28T05:00:49.543Z",
+   "ms": 113,
+   "xr": false,
+   "before": []
+  },
+  {
+   "t": "2026-12-28T05:00:49.656Z",
+   "ms": 113,
+   "xr": false,
+   "before": [
+    "compiled 5 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:00:49.849Z",
+   "ms": 193,
+   "xr": false,
+   "before": [
+    "compiled 5 new shaders 99ms",
+    "compiled 5 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:00:51.451Z",
+   "ms": 145,
+   "xr": false,
+   "before": [
+    "compiled 17 new shaders 99ms",
+    "compiled 2 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:00:52.605Z",
+   "ms": 442,
+   "xr": false,
+   "before": [
+    "compiled 7 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:01:27.668Z",
+   "ms": 4102,
+   "xr": false,
+   "before": [
+    "sand texture 49ms",
+    "texture marble 59ms",
+    "texture zellige 20ms",
+    "build Tiered Moorish fountain (69 parts) 157ms",
+    "texture soil 16ms",
+    "texture grass 51ms",
+    "texture bark 51ms",
+    "leaf texture apple-leaf-2 30ms",
+    "leaf texture apple-leaf 27ms",
+    "build Round marble planter (1760 parts) 309ms",
+    "texture marble-floor 458ms",
+    "texture walnut 74ms",
+    "texture wrought-iron 24ms",
+    "texture oak-door 59ms",
+    "build Marble hall with glass domes (4300 parts) 1065ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:01:29.700Z",
+   "ms": 2032,
+   "xr": false,
+   "before": [
+    "reflection snapshot 680ms",
+    "relief textures/limestone.jpg 22ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:01:29.998Z",
+   "ms": 298,
+   "xr": false,
+   "before": [
+    "relief textures/limestone.jpg 22ms",
+    "compiled 1 new shaders 99ms"
+   ]
+  },
+  {
+   "t": "2026-12-28T05:01:32.543Z",
+   "ms": 1295,
+   "xr": false,
+   "before": [
+    "compiled 12 new shaders 99ms",
+    "compiled 2 new shaders 99ms"
+   ]
+  }
+ ]
+}

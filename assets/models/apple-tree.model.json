@@ -1,0 +1,1 @@
+{"kind":"esasim.parts/1","name":"Apple tree","physics":{"static":true},"parts":[{"op":"use","model":"models/apple-wood.model.json"},{"op":"use","model":"models/apple-twigs.model.json"},{"op":"use","model":"models/apple-leaves.model.json"},{"op":"use","model":"models/apple-leaves-top.model.json"},{"op":"use","model":"models/apple-fruit.model.json"}]}

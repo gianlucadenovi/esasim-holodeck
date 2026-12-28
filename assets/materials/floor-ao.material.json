@@ -1,0 +1,1 @@
+{"kind":"esasim.material/1","id":"floor-ao","name":"Floor contact shadows (opacity map)","maps":{"color":"textures/floor-ao.png"},"uv":"own","size":1,"color":"#000000","roughness":1,"metalness":0,"envMapIntensity":0,"opacity":0.999,"depthWrite":false,"shadows":false,"side":"front"}

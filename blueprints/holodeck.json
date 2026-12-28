@@ -1,0 +1,60 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 309
+    },
+    "name": "Holodeck",
+    "description": "Enter the worlds with your headset or the mouse; invite guests; Start session lets the AI Assistant see where you are",
+    "published_version": 4,
+    "updated": "2026-12-28 04:44:30",
+    "graph": {
+        "nodes": [
+            {
+                "id": "host",
+                "type": "ws-holodeck-world-host",
+                "x": 80,
+                "y": 120,
+                "params": {
+                    "max_minutes": 240,
+                    "tick_hz": 20,
+                    "log_every_s": 2
+                },
+                "title": "World host"
+            },
+            {
+                "id": "world",
+                "type": "ws-holodeck-vr-world",
+                "x": 600,
+                "y": 120,
+                "params": {
+                    "physics": "auto"
+                },
+                "title": "Holodeck"
+            }
+        ],
+        "edges": [
+            {
+                "id": "host.telemetry>world.live",
+                "from": {
+                    "node": "host",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "world",
+                    "port": "live"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "world": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

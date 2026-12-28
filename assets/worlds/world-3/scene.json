@@ -1,0 +1,1 @@
+{"kind":"esasim.world/1","name":"Empty world","created":"2026-12-28T05:00:00Z","updated":"2026-12-28T05:00:00Z","objects":[{"id":"portal","model":"models/vortex-portal-to-caves.model.json","pos":[0,0,0],"rot":[0,0,0],"scale":1,"dynamic":false}],"pins":[],"spawn":{"pos":[0,0,-2.2],"yaw":0}}

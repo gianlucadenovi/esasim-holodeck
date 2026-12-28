@@ -1,0 +1,116 @@
+{
+    "id": "ws-holodeck-vr-world",
+    "version": "1",
+    "name": "Holodeck VR world",
+    "category": "My blocks",
+    "icon": "eye",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Step into an empty world with a VR headset (WebXR: Oculus Rift, Quest Link, SteamVR) or mouse and keys: grab, move, scale and throw what Claude builds, WebGPU physics in the browser, pins, a director",
+    "help": "Press Enter VR (Chrome or Edge on the PC the headset is connected to) or explore with the mouse. Press Start session so Claude can see where you are, look and point (the World host block logs it). What is in the world comes from the project's assets: world/scene.json (objects, pins, director), models/*.model.json (models made of parts), world/claude.json (Claude's avatar), behaviours/*.py (scripts for the World host). Changes to those files appear within a few seconds, without reloading. Press ? in the view for the controls.",
+    "inputs": [
+        {
+            "id": "live",
+            "label": "Live (from the World host)",
+            "type": "stream",
+            "optional": true,
+            "help": "The World host's live telemetry: its commands on channel cmd"
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "physics",
+            "label": "Physics",
+            "type": "select",
+            "default": "auto",
+            "options": [
+                "auto",
+                "webgpu",
+                "cpu",
+                "off"
+            ],
+            "help": "auto: on the graphics card with WebGPU, else on the processor"
+        },
+        {
+            "key": "substeps",
+            "label": "Physics substeps per frame",
+            "type": "number",
+            "default": 8,
+            "min": 1,
+            "max": 32
+        },
+        {
+            "key": "spacing",
+            "label": "Collision particle spacing (m)",
+            "type": "number",
+            "default": 0.08,
+            "min": 0.03,
+            "max": 0.3,
+            "help": "Smaller: more precise contacts, more work"
+        },
+        {
+            "key": "presence_hz",
+            "label": "Presence updates per second",
+            "type": "number",
+            "default": 4,
+            "min": 0.5,
+            "max": 20
+        },
+        {
+            "key": "refresh_s",
+            "label": "Look for new assets every (s)",
+            "type": "number",
+            "default": 3,
+            "min": 1,
+            "max": 60
+        },
+        {
+            "key": "move_speed",
+            "label": "Walking speed (m/s)",
+            "type": "number",
+            "default": 2
+        },
+        {
+            "key": "snap_turn_deg",
+            "label": "Snap turn (deg)",
+            "type": "number",
+            "default": 30
+        },
+        {
+            "key": "floor_size",
+            "label": "Floor size (m)",
+            "type": "number",
+            "default": 200
+        },
+        {
+            "key": "two_hand_scale",
+            "label": "Scale with two hands",
+            "type": "bool",
+            "default": true
+        },
+        {
+            "key": "scene_file",
+            "label": "Scene file",
+            "type": "text",
+            "default": "world/scene.json"
+        },
+        {
+            "key": "claude_file",
+            "label": "Claude's avatar file",
+            "type": "text",
+            "default": "world/claude.json"
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 5
+    }
+}

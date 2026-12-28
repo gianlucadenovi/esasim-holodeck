@@ -1,0 +1,1 @@
+{"kind":"esasim.parts/1","name":"Castle doors, standing open outward","physics":{"static":true},"parts":[{"op":"mirror","axis":"x","items":[{"op":"use","model":"models/castle-door-leaf.model.json","pos":[1.6,0,7.33],"rot":[0,-93,0]}]}]}

@@ -1,0 +1,1 @@
+{"kind":"esasim.parts/1","name":"(removed: the urns were physical and bounced out of the hall; the original is glazed-urn-original)","physics":{"static":true},"parts":[{"shape":"box","size":[0.01,0.01,0.01],"pos":[0,-1,0],"visible":false,"collide":false}]}

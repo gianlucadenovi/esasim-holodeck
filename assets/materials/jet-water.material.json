@@ -1,0 +1,1 @@
+{"kind":"esasim.material/1","id":"jet-water","name":"Water jet","generator":"ripples","size":0.2,"resolution":128,"bump":4,"color":"#e6f6fa","opacity":0.55,"roughness":0.04,"clearcoat":0.7,"clearcoatRoughness":0.06,"envMapIntensity":1.8,"depthWrite":false,"shadows":false,"side":"double","flow":{"a":[-3.0,0.1],"b":[-4.1,-0.2],"scale2":1.5},"probe":true,"specAlpha":1.3}

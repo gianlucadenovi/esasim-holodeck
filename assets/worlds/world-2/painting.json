@@ -1,0 +1,7 @@
+{
+ "about": "The esacode logo painted on the great wall of the cave (world.js paints it). Its centre is where a look from 'from' along 'dir' meets the wall; 'width' in metres (its height is 1.12 times that); 'depth': how far the rock may bulge or recede under it (m). A change here moves it live.",
+ "from": [31.0, 3.6, -11.69],
+ "dir": [1.0, 0.0, 0.0104],
+ "width": 6.0,
+ "depth": 2.2
+}

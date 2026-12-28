@@ -1,0 +1,1 @@
+{"kind":"esasim.material/1","id":"wicker","name":"Woven wicker","generator":"bricks","params":{"rows":14,"per_row":10,"bond":"running","joint":0.16,"joint_color":"#4a3520","a":"#b08a55","b":"#c9a46d","rough":0.85},"size":0.18,"resolution":256,"bump":3,"roughness":0.85,"updated":"2026-12-13"}

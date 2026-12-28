@@ -1,0 +1,6 @@
+{
+ "skip": ["Talking", "Talking1"],
+ "strength": 0.65,
+ "seated": 0.45,
+ "note": "Talking gestures while presenters speak. skip: clip names in animations/ not to use; strength: 0..1 how much of the talking clip replaces the standing idle; seated: the same while sitting (panel). Changes apply live, without reloading the stage."
+}

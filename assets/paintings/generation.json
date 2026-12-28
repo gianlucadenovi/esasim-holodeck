@@ -1,0 +1,33 @@
+{
+  "model": "segmind/Segmind-Vega",
+  "lora": null,
+  "licence": "apache-2.0",
+  "device": "NVIDIA CMP 100-210",
+  "prompt": [
+    "A 19th-century Orientalist oil painting, museum masterpiece, rich warm palette, visible brush strokes, fine craquelure, golden light:"
+  ],
+  "negative": "text, watermark, signature, frame, blurry, deformed, extra legs, photo, cartoon, 3d render",
+  "variations": [
+    "a camel caravan crossing golden dunes at sunset",
+    "two camels resting by a palm oasis at dusk",
+    "a Bedouin rider on a white camel under a crimson sky",
+    "camels drinking at a desert well, merchants in robes",
+    "a long caravan silhouetted against a huge setting sun",
+    "a camel market in front of a Moorish city gate",
+    "three camels with rich saddle carpets in the shade of an arch",
+    "a lone camel on a dune crest at dawn, misty light",
+    "a caravan arriving at a walled desert town at twilight",
+    "a mother camel and her calf in soft evening light",
+    "riders on camels crossing a rocky wadi",
+    "a caravan camp with tents and fires under the stars",
+    "camels laden with silks passing palm trees",
+    "a camel resting beside ancient ruins at sunset",
+    "portrait of a decorated camel with tassels and bells",
+    "a caravan following a river of sand toward distant mountains"
+  ],
+  "steps": 25,
+  "guidance": 9.0,
+  "seed_first": 7,
+  "count": 16,
+  "seconds": 490.5
+}

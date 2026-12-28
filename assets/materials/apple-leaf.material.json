@@ -1,0 +1,1 @@
+{"kind":"esasim.material/1","id":"apple-leaf","name":"Apple leaf sprig","generator":"sprig","own":true,"resolution":1024,"alphaTest":0.5,"roughness":0.5,"params":{"seed":7,"color":"#64a03a","under":"#9db87a"}}
